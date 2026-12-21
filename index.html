@@ -2,29 +2,28 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ParkingRPSunter | Login dan Tiket Parkir</title>
+<title>ParkingRPSunter | Tiket Parkir</title>
 <style>
-:root{font:15px Arial,sans-serif;color:#18304e;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}header{background:#102e52;color:#fff;padding:18px 24px}header h1{margin:0;font-size:23px}header p{margin:5px 0;color:#c9d8e8}main{max-width:1240px;margin:auto;padding:18px}.card,.stat{background:white;border:1px solid #dce5f0;border-radius:12px;padding:17px;margin-bottom:14px}h2{font-size:18px;margin:0 0 12px}label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #c9d5e3;border-radius:8px;font:inherit}textarea{min-height:85px}button{border:0;border-radius:8px;padding:10px 13px;font:inherit;background:#e5eef8;color:#19416b;cursor:pointer}button.primary,.tabs button.active{background:#1768b5;color:white}button.danger{background:#ffedeb;color:#a52c24}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8bbbe9}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat strong{font-size:25px;display:block;color:#165fa5}.muted{color:#63758b;font-size:12px}.note{background:#fff3d6;padding:12px;border-radius:8px;font-size:13px;margin:12px 0}.notice{padding:10px;border-radius:8px;background:#e9f4ff;margin:10px 0;font-size:13px}.error{background:#ffedeb;color:#9d241d}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.bay{border:1px solid #dbe4ee;border-radius:8px;padding:7px;min-width:0}.bay b{font-size:12px}.slot{font-size:11px;padding:6px 2px;border-radius:5px;margin:4px 0;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.g1{background:#dceaff}.g2{background:#e0f5e6}.g3{background:#ffe8d8}.free{background:#edf1f5}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:8px;border-bottom:1px solid #e5ebf2;text-align:left}td button{padding:6px;font-size:11px;margin:2px}.ticket{border:2px dashed #9ab3ca;padding:16px;border-radius:10px;margin:12px 0;background:white}.ticket h2,.big{text-align:center}.big{font-size:30px;font-weight:bold;color:#155fa9;margin:12px}.qr{display:flex;justify-content:center;margin:12px}.login{max-width:410px;margin:45px auto}.login button{width:100%;margin-top:14px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.topline button{background:#d8e8fa}[hidden],.panel[hidden],#app[hidden],#loginScreen[hidden]{display:none!important}#printArea{display:none}#reader{max-width:320px;margin:10px auto}@media(max-width:900px){.layout{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:10px}.stats{gap:5px}.stat{padding:9px}.stat strong{font-size:21px}}@media print{header,main{display:none!important}#printArea{display:block!important;max-width:85mm;margin:auto}.ticket{border-color:black}}
+:root{font:15px Arial,sans-serif;color:#18304e;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}header{background:#102e52;color:#fff;padding:18px 24px}header h1{margin:0;font-size:23px}header p{margin:5px 0;color:#c9d8e8}main{max-width:1240px;margin:auto;padding:18px}.card,.stat{background:white;border:1px solid #dce5f0;border-radius:12px;padding:17px;margin-bottom:14px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:8px 0}label{display:block;font-size:13px;font-weight:bold;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #c9d5e3;border-radius:8px;font:inherit}textarea{min-height:85px}button{border:0;border-radius:8px;padding:10px 13px;font:inherit;background:#e5eef8;color:#19416b;cursor:pointer;margin:3px}button.primary,.tabs button.active{background:#1768b5;color:white}button.danger{background:#ffedeb;color:#a52c24}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8bbbe9}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.layout{display:grid;grid-template-columns:370px minmax(0,1fr);gap:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat strong{font-size:25px;display:block;color:#165fa5}.muted{color:#63758b;font-size:12px}.note{background:#fff3d6;padding:12px;border-radius:8px;font-size:13px;margin:12px 0}.notice{padding:10px;border-radius:8px;background:#e9f4ff;margin:10px 0;font-size:13px}.error{background:#ffedeb;color:#9d241d}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.bay{border:1px solid #dbe4ee;border-radius:8px;padding:7px;min-width:0}.bay b{font-size:12px}.slot{font-size:11px;padding:6px 2px;border-radius:5px;margin:4px 0;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.free{background:#edf1f5}.blocked{background:#eee1e1;color:#904949}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:8px;border-bottom:1px solid #e5ebf2;text-align:left}td button{padding:6px;font-size:11px}.ticket{border:2px dashed #9ab3ca;padding:16px;border-radius:10px;margin:12px 0;background:white}.ticket h2,.big{text-align:center}.big{font-size:30px;font-weight:bold;color:#155fa9;margin:12px}.qr{display:flex;justify-content:center;margin:12px}.login{max-width:410px;margin:45px auto}.login button{width:100%;margin-top:14px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.topline button{background:#d8e8fa}[hidden]{display:none!important}#printArea{display:none}#reader{max-width:320px;margin:10px auto}.groupbox{border:1px solid #dbe4ee;border-radius:10px;padding:12px;margin:12px 0}.groupbox .grouphead{display:flex;justify-content:space-between;align-items:center;gap:6px}.groupbox .grouphead button{font-size:12px}.groupbox .row{display:grid;grid-template-columns:1fr 90px;gap:8px}.legend{font-size:12px;color:#63758b;margin:10px 0}@media(max-width:900px){.layout{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:10px}.stats{gap:5px}.stat{padding:9px}.stat strong{font-size:21px}}@media print{header,main{display:none!important}#printArea{display:block!important;max-width:85mm;margin:auto}.ticket{border-color:black}}
 </style>
 </head>
 <body>
-<header><div class="topline"><div><h1>ParkingRPSunter</h1><p>Sistem tiket parkir berbasis grup</p></div><div id="sessionInfo" hidden><span id="roleLabel"></span> <button id="logout" type="button">Logout</button></div></div></header>
+<header><div class="topline"><div><h1>ParkingRPSunter</h1><p>Sistem tiket parkir berbasis grup</p></div><div id="sessionInfo" hidden><span id="roleLabel"></span><button id="logout" type="button">Logout</button></div></div></header>
 <main>
-<section id="loginScreen" class="card login"><h2>Login Pengguna</h2><p class="muted">Masuk menggunakan akun yang dibuat oleh User 4 (Administrator).</p><form id="loginForm"><label for="username">Username</label><input id="username" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary">Masuk</button></form><div id="loginMsg" aria-live="polite"></div><div class="note"><b>Akun demonstrasi:</b><br>Administrator awal: <code>admin</code> / <code>admin123</code><br>Segera ganti password melalui menu Manajemen Pengguna.<br><small>Ini bukan autentikasi aman untuk penggunaan operasional.</small></div></section>
+<section id="loginScreen" class="card login"><h2>Login Pengguna</h2><form id="loginForm"><label for="username">Username</label><input id="username" required autocomplete="username"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"><button class="primary">Masuk</button></form><div id="loginMsg"></div><div class="note">Akun awal: <code>admin</code> / <code>admin123</code>. Login lokal ini hanya untuk prototipe, bukan autentikasi aman.</div></section>
 <div id="app" hidden>
-<div class="note">Mode prototipe: data tetap tersimpan di browser perangkat ini, tidak tersinkron antarperangkat. Pembatasan menu berbasis peran di sisi browser bukan kontrol keamanan yang sesungguhnya.</div>
-<nav class="tabs" aria-label="Menu aplikasi"><button data-tab="masuk" class="active">Cetak Tiket Masuk</button><button data-tab="keluar">Scan Out Kendaraan</button><button data-tab="ambil">Cetak Tiket Pengambilan</button><button data-tab="grup" data-admin="true">Group Konfigurasi</button><button data-tab="cadangan" data-admin="true">Cadangan dan Pemulihan</button><button data-tab="pengguna" data-admin="true">Manajemen Pengguna</button><button data-tab="database" data-admin="true">Database Nomor Rangka</button></nav>
-<div class="stats"><div class="stat"><strong id="used">0</strong><span>Terisi / 105</span></div><div class="stat"><strong id="empty">105</strong><span>Slot kosong</span></div><div class="stat"><strong id="active">0</strong><span>Blok aktif / 35</span></div></div>
+<div class="note">Data parkir, database Excel, konfigurasi grup, dan akun masih tersimpan di browser perangkat ini. Tidak tersinkron antarperangkat. Lakukan cadangan sebelum perubahan.</div>
+<nav class="tabs" aria-label="Menu aplikasi"><button type="button" data-tab="masuk" class="active">Cetak Tiket Masuk</button><button type="button" data-tab="keluar">Scan Out Kendaraan</button><button type="button" data-tab="ambil">Cetak Tiket Pengambilan</button><button type="button" data-tab="grup">Group Konfigurasi</button><button type="button" data-tab="cadangan">Cadangan dan Pemulihan</button><button type="button" data-tab="pengguna">Manajemen Pengguna</button><button type="button" data-tab="database">Database Nomor Rangka</button></nav>
+<div class="stats"><div class="stat"><strong id="used">0</strong><span>Slot terisi</span></div><div class="stat"><strong id="empty">105</strong><span>Slot kosong fisik</span></div><div class="stat"><strong id="active">0</strong><span>Blok aktif / 35</span></div></div>
 <div class="layout"><div>
-<section class="card panel" id="panel-masuk"><h2>Cetak Tiket Masuk</h2><form id="inForm"><label for="plate">Nomor Rangka</label><input id="plate" required maxlength="17" minlength="17" pattern="[A-Za-z0-9]{17}" title="Masukkan tepat 17 karakter huruf/angka tanpa spasi" placeholder="17 Digit Nomor Rangka" style="text-transform:uppercase"><label>Nama pengemudi</label><input id="owner" required maxlength="80"><label for="branch">Cabang (otomatis dari database)</label><input id="branch" readonly placeholder="Isi Nomor Rangka dahulu"><p class="muted" id="vinStatus">Cabang akan muncul setelah Nomor Rangka ditemukan.</p><button class="primary">Cetak Tiket</button></form><div id="inMsg"></div><div id="ticketView"></div></section>
-<section class="card panel" id="panel-keluar" hidden><h2>Scan Out Kendaraan</h2><p class="muted">Gunakan QR kamera, scanner USB/Bluetooth, nomor tiket, atau Nomor Rangka.</p><button id="startCamera" class="primary" type="button">Mulai kamera</button> <button id="stopCamera" type="button">Stop kamera</button><div id="reader"></div><form id="outForm"><label for="outCode">Nomor tiket / Nomor Rangka</label><input id="outCode" required placeholder="PK-00001 atau 17 Digit Nomor Rangka"><button class="primary">Cari kendaraan</button></form><div id="outResult"></div></section>
-<section class="card panel" id="panel-ambil" hidden><h2>Cetak Tiket Pengambilan</h2><p class="muted">Mencetak tiket pengambilan tidak mengosongkan slot.</p><form id="pickupForm"><label for="pickupCode">Nomor tiket / Nomor Rangka</label><input id="pickupCode" required placeholder="PK-00001 atau 17 Digit Nomor Rangka"><button class="primary">Cari kendaraan</button></form><div id="pickupResult"></div></section>
-<section class="card panel" id="panel-grup" hidden><h2>Group Konfigurasi</h2><p class="muted">Satu cabang per baris, tanpa duplikasi.</p><label>Group 1</label><textarea id="b1"></textarea><label>Group 2</label><textarea id="b2"></textarea><label>Group 3</label><textarea id="b3"></textarea><button id="saveGroups" class="primary" type="button">Simpan konfigurasi</button><div id="groupMsg"></div></section>
-<section class="card panel" id="panel-pengguna" hidden><h2>Manajemen Pengguna</h2><p class="muted">Hanya User 4 yang dapat membuat, mengubah, dan menghapus akun pada browser ini.</p>
-<form id="accountForm"><label for="accountName">Username</label><input id="accountName" required maxlength="40" pattern="[A-Za-z0-9._-]{3,40}" placeholder="contoh: petugas01"><label for="accountPassword">Password baru</label><input id="accountPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter"><label for="accountLevel">Tingkat akses</label><select id="accountLevel"><option value="user1">User 1 - Tiket Masuk</option><option value="user2">User 2 - Masuk & Scan Out</option><option value="user3">User 3 - Masuk, Scan Out & Pengambilan</option><option value="user4">User 4 - Semua Menu</option></select><button class="primary" type="submit">Tambah / Perbarui Akun</button></form><div id="accountMessage" aria-live="polite"></div><div class="scroll"><table><thead><tr><th>Username</th><th>Tingkat</th><th>Aksi</th></tr></thead><tbody id="accountRows"></tbody></table></div></section>
-<section class="card panel" id="panel-database" hidden><h2>Database Nomor Rangka</h2><p class="muted">Unggah Excel (.xlsx/.xls). Sheet pertama wajib memiliki kolom <b>Nomor Rangka</b> dan <b>Cabang</b> pada baris pertama. Upload baru mengganti seluruh database lama, bukan menambahkan.</p><input id="masterFile" type="file" accept=".xlsx,.xls"><button id="uploadMaster" class="primary" type="button">Validasi dan Ganti Database</button><div id="masterInfo" class="notice"></div><div id="masterMessage" aria-live="polite"></div><p class="muted">Nomor Rangka wajib 17 karakter huruf/angka dan tidak boleh duplikat. Cabang harus terdaftar pada Group Konfigurasi sebelum tiket masuk dibuat. Data tiket yang sudah aktif tidak berubah ketika database diganti.</p></section>
-<section class="card panel" id="panel-cadangan" hidden><h2>Cadangan dan Pemulihan</h2><button id="export" type="button">Ekspor JSON</button> <button id="import" type="button">Impor JSON</button><input type="file" id="importFile" accept=".json" hidden><p class="muted">Impor mengganti data browser. Ekspor cadangan terlebih dahulu.</p><button id="reset" class="danger" type="button">Kosongkan semua parkir</button><div id="backupMsg"></div></section>
-</div><div><section class="card"><h2>Visual Parkir: Blok I-01 sampai I-35</h2><p class="muted">Setiap blok: Baris 1, 2, 3. Satu blok hanya untuk satu group selama masih terisi.</p><div id="grid" class="grid"></div></section><section class="card"><h2>Kendaraan Aktif</h2><input id="search" placeholder="Cari Nomor Rangka, nama, cabang atau lokasi"><div class="scroll"><table><thead><tr><th>Tiket</th><th>Kendaraan</th><th>Cabang</th><th>Lokasi</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></div>
+<section class="card panel" id="panel-masuk"><h2>Cetak Tiket Masuk</h2><form id="inForm"><label for="plate">Nomor Rangka</label><input id="plate" required minlength="17" maxlength="17" pattern="[A-Za-z0-9]{17}" title="Tepat 17 huruf/angka" placeholder="17 Digit Nomor Rangka" style="text-transform:uppercase"><label for="owner">Nama pengemudi</label><input id="owner" required maxlength="80"><label for="branch">Cabang (otomatis)</label><input id="branch" readonly placeholder="Isi Nomor Rangka"><p class="muted" id="vinStatus"></p><button class="primary">Cetak Tiket</button></form><div id="inMsg"></div><div id="ticketView"></div></section>
+<section class="card panel" id="panel-keluar" hidden><h2>Scan Out Kendaraan</h2><p class="muted">Gunakan QR kamera, scanner USB/Bluetooth, nomor tiket atau Nomor Rangka.</p><button id="startCamera" class="primary" type="button">Mulai kamera</button><button id="stopCamera" type="button">Stop kamera</button><div id="reader"></div><form id="outForm"><label for="outCode">Nomor tiket / Nomor Rangka</label><input id="outCode" required><button class="primary">Cari kendaraan</button></form><div id="outResult"></div></section>
+<section class="card panel" id="panel-ambil" hidden><h2>Cetak Tiket Pengambilan</h2><p class="muted">Mencetak tidak mengosongkan slot.</p><form id="pickupForm"><label for="pickupCode">Nomor tiket / Nomor Rangka</label><input id="pickupCode" required><button class="primary">Cari kendaraan</button></form><div id="pickupResult"></div></section>
+<section class="card panel" id="panel-grup" hidden><h2>Group Konfigurasi Dinamis</h2><p class="muted">Tambah atau hapus grup, ubah nama, anggota cabang, dan maksimal baris (1–3). Satu cabang hanya boleh di satu grup. Grup/tata letak yang masih digunakan kendaraan aktif tidak boleh diubah secara tidak kompatibel.</p><div id="groupEditor"></div><button type="button" id="addGroup">+ Tambah Group</button><button type="button" class="primary" id="saveGroups">Simpan Konfigurasi</button><div id="groupMsg"></div></section>
+<section class="card panel" id="panel-pengguna" hidden><h2>Manajemen Pengguna</h2><form id="accountForm"><label for="accountName">Username</label><input id="accountName" required maxlength="40" pattern="[A-Za-z0-9._-]{3,40}"><label for="accountPassword">Password baru (minimal 8 karakter)</label><input id="accountPassword" type="password" minlength="8" required><label for="accountLevel">Tingkat akses</label><select id="accountLevel"><option value="user1">User 1 - Tiket Masuk</option><option value="user2">User 2 - Masuk & Scan Out</option><option value="user3">User 3 - Masuk, Scan Out & Pengambilan</option><option value="user4">User 4 - Semua Menu</option></select><button class="primary">Tambah / Perbarui Akun</button></form><div id="accountMessage"></div><div class="scroll"><table><thead><tr><th>Username</th><th>Tingkat</th><th>Aksi</th></tr></thead><tbody id="accountRows"></tbody></table></div></section>
+<section class="card panel" id="panel-database" hidden><h2>Database Nomor Rangka</h2><p class="muted">Excel (.xlsx/.xls) sheet pertama, header: Nomor Rangka, Cabang, Model, Warna. Upload terbaru mengganti seluruh database lama.</p><input id="masterFile" type="file" accept=".xlsx,.xls"><button id="uploadMaster" class="primary" type="button">Validasi dan Ganti Database</button><div id="masterInfo" class="notice"></div><div id="masterMessage"></div></section>
+<section class="card panel" id="panel-cadangan" hidden><h2>Cadangan dan Pemulihan</h2><button id="export" type="button">Ekspor JSON</button><button id="import" type="button">Impor JSON</button><input type="file" id="importFile" accept=".json" hidden><p class="muted">Cadangan JSON mencakup konfigurasi grup dan tiket aktif. Database Excel dan akun disimpan terpisah di browser.</p><button id="reset" class="danger" type="button">Kosongkan semua parkir</button><div id="backupMsg"></div></section>
+</div><div><section class="card"><h2>Visual Parkir: Blok I-01 sampai I-35</h2><p class="legend">Setiap blok memiliki baris 1, 2, 3. Baris yang dibatasi grup ditandai "Tidak tersedia".</p><div id="grid" class="grid"></div></section><section class="card"><h2>Kendaraan Aktif</h2><input id="search" placeholder="Cari Nomor Rangka, model, warna, nama, cabang atau lokasi"><div class="scroll"><table><thead><tr><th>Tiket</th><th>Kendaraan</th><th>Group / Cabang</th><th>Lokasi</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div></section></div></div>
 </div>
 </main><div id="printArea"></div>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -33,202 +32,72 @@
 <script>
 (() => {
 'use strict';
-const KEY='parkircluster_v1', $=id=>document.getElementById(id), clean=v=>String(v??'').trim(), norm=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]/g,''), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fresh=()=>({groups:{1:[],2:[],3:[]},tickets:[],seq:0});
-let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{state=fresh()}
-if(!state.groups||!Array.isArray(state.tickets)||!Number.isSafeInteger(state.seq))state=fresh();
-// Konversi data lama A/B/C ke 1/2/3.
-let migrated=false;for(const t of state.tickets){const p={A:1,B:2,C:3}[t.pos];if(p){t.pos=p;migrated=true}}
-if(migrated){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
-const ACCOUNTS_KEY='parkingrp_accounts_v1';
+const KEY='parkircluster_v1', ACCOUNTS_KEY='parkingrp_accounts_v1', MASTER_KEY='parkingrp_vin_master_v1';
+const $=id=>document.getElementById(id),clean=v=>String(v??'').trim(),norm=v=>clean(v).toUpperCase().replace(/[^A-Z0-9]/g,''),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const access={user1:['masuk'],user2:['masuk','keluar'],user3:['masuk','keluar','ambil'],user4:['masuk','keluar','ambil','grup','cadangan','pengguna','database']};
+const palette=['#dceaff','#dff5e6','#ffe8d8','#e8e2fa','#fff3c4','#d5f3f0','#f7dfeb','#e7edce'];
+const defaults=()=>[{id:1,name:'Group 1',branches:[],maxRows:3},{id:2,name:'Group 2',branches:[],maxRows:3},{id:3,name:'Group 3',branches:[],maxRows:2}];
+let state;try{state=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!state||!Array.isArray(state.tickets)||!Number.isSafeInteger(state.seq))state={groups:{1:[],2:[],3:[]},tickets:[],seq:0};
+// Migrasi format lama groups: {1:[],2:[],3:[]} ke array dinamis.
+if(!Array.isArray(state.groups)){const old=state.groups||{};state.groups=Object.keys(old).filter(k=>/^\d+$/.test(k)).map(k=>({id:Number(k),name:'Group '+k,branches:Array.isArray(old[k])?old[k]:[],maxRows:Number(k)===3?2:3}));if(!state.groups.length)state.groups=defaults()}
+state.groups=state.groups.map(g=>({id:Number(g.id),name:clean(g.name)||'Group '+g.id,branches:Array.isArray(g.branches)?g.branches:[],maxRows:Number(g.maxRows)||3}));
+for(const t of state.tickets){if({A:1,B:2,C:3}[t.pos])t.pos={A:1,B:2,C:3}[t.pos]}
 let accounts;try{accounts=JSON.parse(localStorage.getItem(ACCOUNTS_KEY))}catch{}
 if(!Array.isArray(accounts)||!accounts.some(a=>a.level==='user4'))accounts=[{name:'admin',password:'admin123',level:'user4'}];
-let role=null, currentUser=null, camera=null, scanning=false;
-function saveAccounts(){try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));return true}catch{msg('accountMessage','Gagal menyimpan akun.',true);return false}}
-function renderAccounts(){if(role!=='user4')return;$('accountRows').innerHTML=accounts.map(a=>'<tr><td>'+esc(a.name)+'</td><td>'+esc(a.level.toUpperCase())+'</td><td><button type="button" data-edit="'+esc(a.name)+'">Edit</button> <button class="danger" type="button" data-delete="'+esc(a.name)+'">Hapus</button></td></tr>').join('')}
-
+let master;try{master=JSON.parse(localStorage.getItem(MASTER_KEY))}catch{}
+if(!master||!master.records||typeof master.records!=='object')master={records:{},filename:'Belum ada',uploadedAt:null};
+let role=null,currentUser=null,camera=null,scanning=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{alert('Gagal menyimpan data browser.');return false}}
+function saveAccounts(){try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));return true}catch{msg('accountMessage','Gagal menyimpan akun.',true);return false}}
 function msg(id,text,error=false){$(id).innerHTML='<div class="notice '+(error?'error':'')+'">'+esc(text)+'</div>'}
-function groupOf(branch){for(let g=1;g<=3;g++)if(state.groups[g].some(b=>norm(b)===norm(branch)))return g;return null}
+function groupById(id){return state.groups.find(g=>g.id===Number(id))||null}
+function groupOf(branch){return state.groups.find(g=>g.branches.some(b=>norm(b)===norm(branch)))?.id??null}
 function at(col,pos){return state.tickets.find(t=>t.col===col&&Number(t.pos)===pos)}
 function blockGroup(col){return state.tickets.find(t=>t.col===col)?.group??null}
 function loc(t){return 'I-'+String(t.col).padStart(2,'0')+'-'+t.pos}
 function fullLoc(t){return 'Blok I-'+String(t.col).padStart(2,'0')+', Baris '+t.pos}
-function allocate(g) {
-    // Group 3 hanya boleh menggunakan baris 1 dan 2
-    const allowedPositions = g === 3
-        ? [1, 2]
-        : [1, 2, 3];
-
-    // Prioritaskan blok yang sudah digunakan group sama
-    for (let col = 1; col <= 35; col++) {
-
-        if (blockGroup(col) === g) {
-
-            for (const pos of allowedPositions) {
-
-                if (!at(col, pos)) {
-                    return { col, pos };
-                }
-
-            }
-        }
-    }
-
-    // Jika blok group penuh, cari blok yang masih kosong
-    for (let col = 1; col <= 35; col++) {
-
-        if (blockGroup(col) === null) {
-
-            return {
-                col: col,
-                pos: 1
-            };
-
-        }
-    }
-
-    // Tidak ada lokasi tersedia
-    return null;
-}
+function groupName(id){return groupById(id)?.name||'Group '+id}
+function allocate(id){const g=groupById(id);if(!g)return null;for(let col=1;col<=35;col++)if(blockGroup(col)===id)for(let pos=1;pos<=g.maxRows;pos++)if(!at(col,pos))return{col,pos};for(let col=1;col<=35;col++)if(blockGroup(col)===null)return{col,pos:1};return null}
 function find(raw){const k=norm(raw);return k?state.tickets.find(t=>norm(t.id)===k||norm(t.plate)===k):null}
-const MASTER_KEY='parkingrp_vin_master_v1';
-let master;try{master=JSON.parse(localStorage.getItem(MASTER_KEY))}catch{}
-if(!master||!master.records||typeof master.records!=='object')master={records:{},filename:'Belum ada',uploadedAt:null};
-function updateMasterInfo(){const count=Object.keys(master.records).length;$('masterInfo').textContent='Database aktif: '+master.filename+' | '+count+' Nomor Rangka | Upload: '+(master.uploadedAt?new Date(master.uploadedAt).toLocaleString('id-ID'):'Belum ada');}
-function findMaster(vin){return master.records[norm(vin)]||null;}
-function showBranch(){const vin=norm($('plate').value),record=findMaster(vin);$('branch').value=record?.branch||'';$('vinStatus').textContent=record?'Cabang terdeteksi: '+record.branch+(groupOf(record.branch)?' (Group '+groupOf(record.branch)+')':' (BELUM TERDAFTAR pada Group Konfigurasi)'):(vin.length===17?'Nomor Rangka tidak ditemukan dalam database terakhir.':'Masukkan 17 karakter Nomor Rangka.');}
-function fillBranches(){for(let g=1;g<=3;g++)$('b'+g).value=state.groups[g].join('\n');showBranch();}
+function findMaster(vin){return master.records[norm(vin)]||null}
+function showBranch(){const vin=norm($('plate').value),r=findMaster(vin);$('branch').value=r?.branch||'';$('vinStatus').textContent=r?'Cabang: '+r.branch+' · '+(groupOf(r.branch)?groupName(groupOf(r.branch)):'Belum terdaftar pada grup')+(r.model?' · '+r.model:'')+(r.color?' · '+r.color:''):(vin.length===17?'Nomor Rangka tidak ditemukan dalam database terakhir.':'Masukkan 17 karakter Nomor Rangka.')}
 $('plate').addEventListener('input',showBranch);
-$('uploadMaster').addEventListener('click',async()=>{
- if(role!=='user4')return;
- const file=$('masterFile').files[0];if(!file)return msg('masterMessage','Pilih file Excel dahulu.',true);
- if(!/\.xlsx?$/i.test(file.name))return msg('masterMessage','Gunakan file .xlsx atau .xls.',true);
- if(file.size>15*1024*1024)return msg('masterMessage','File melebihi batas 15 MB.',true);
- if(typeof XLSX==='undefined')return msg('masterMessage','Library pembaca Excel gagal dimuat. Periksa koneksi internet.',true);
- try{
-  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
-  const ws=wb.Sheets[wb.SheetNames[0]];
-  if(!ws)throw Error('Sheet pertama tidak ditemukan.');
-  const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false});
-  const headers=(rows[0]||[]).map(x=>norm(x));
-  const vinCol=headers.findIndex(x=>x==='NOMORRANGKA');
-  const branchCol=headers.findIndex(x=>x==='CABANG');
-  const modelCol = headers.findIndex(x => x === 'MODEL');
-  const colorCol = headers.findIndex(x => x === 'WARNA');
-
-  if (modelCol < 0 || colorCol < 0) {
-    throw Error('Kolom Model dan Warna wajib tersedia di Excel.');
-  }
-  if(vinCol<0||branchCol<0)throw Error('Header wajib: Nomor Rangka dan Cabang.');
-  const records={};let count=0;
-  for(let i=1;i<rows.length;i++){
-   const vin=norm(rows[i]?.[vinCol]),branch=clean(rows[i]?.[branchCol]);
-   if(!vin&&!branch)continue;
-   if(!/^[A-Z0-9]{17}$/.test(vin))throw Error('Nomor Rangka tidak valid pada baris '+(i+1));
-   if(!branch)throw Error('Cabang kosong pada baris '+(i+1));
-   if(records[vin])throw Error('Nomor Rangka duplikat pada baris '+(i+1)+': '+vin);
-   records[vin] = {     branch: branch,     model: clean(rows[i]?.[modelCol]),     color: clean(rows[i]?.[colorCol]) };count++;
-  }
-  if(!count)throw Error('Tidak ada data yang valid.');
-  if(!confirm('Ganti SELURUH database lama dengan '+count+' Nomor Rangka dari '+file.name+'?'))return;
-  const next={records,filename:file.name,uploadedAt:new Date().toISOString()};
-  try{localStorage.setItem(MASTER_KEY,JSON.stringify(next))}catch{throw Error('Penyimpanan browser penuh. Database lama tetap digunakan.')} 
-  master=next;updateMasterInfo();showBranch();msg('masterMessage','Upload berhasil. Database terbaru berisi '+count+' Nomor Rangka.');
- }catch(err){msg('masterMessage','Upload dibatalkan: '+(err.message||String(err)),true)}
-});
-
-function render(){if(!role)return;$('used').textContent=state.tickets.length;$('empty').textContent=105-state.tickets.length;$('active').textContent=new Set(state.tickets.map(t=>t.col)).size;let h='';for(let col=1;col<=35;col++){const g=blockGroup(col);h+='<div class="bay"><b>Blok I-'+String(col).padStart(2,'0')+(g?' · G'+g:'')+'</b>';for(const pos of [1,2,3]){const t=at(col,pos);h+='<div class="slot '+(t?'g'+t.group:'free')+'">Baris '+pos+': '+esc(t?.plate||'Kosong')+'</div>'}h+='</div>'}$('grid').innerHTML=h;const q=norm($('search').value);$('rows').innerHTML=state.tickets.filter(t=>norm([t.id,t.plate,t.owner,t.branch,fullLoc(t)].join(' ')).includes(q)).slice().reverse().map(t=>'<tr><td>'+esc(t.id)+'</td><td>'+esc(t.plate)+'<br>'+esc(t.owner)+'</td><td>G'+t.group+' · '+esc(t.branch)+'</td><td>'+loc(t)+'</td><td><button data-act="pickup" data-id="'+esc(t.id)+'">Ambil</button><button data-act="print" data-id="'+esc(t.id)+'">Cetak</button><button class="danger" data-act="out" data-id="'+esc(t.id)+'">Keluar</button></td></tr>').join('')||'<tr><td colspan="5">Belum ada kendaraan aktif.</td></tr>'}
-function ticketHtml(t, pickup) {
-
-    return '<div class="ticket">' +
-
-        '<h2>' +
-        (pickup ? 'TIKET PENGAMBILAN' : 'TIKET MASUK PARKIR') +
-        '</h2>' +
-
-        '<p style="text-align:center">' +
-        esc(t.id) +
-        '</p>' +
-
-        '<div class="big">' +
-        loc(t) +
-        '</div>' +
-
-        '<p style="text-align:center">' +
-        fullLoc(t) + ' · Group ' + t.group +
-        '</p>' +
-
-        '<hr>' +
-
-        '<p><b>Nomor Rangka:</b> ' +
-        esc(t.plate) +
-        '</p>' +
-
-        '<p><b>Model:</b> ' +
-        esc(t.model || findMaster(t.plate)?.model || '-') +
-        '</p>' +
-
-        '<p><b>Warna:</b> ' +
-        esc(t.color || findMaster(t.plate)?.color || '-') +
-        '</p>' +
-
-        '<p><b>Nama:</b> ' +
-        esc(t.owner) +
-        '</p>' +
-
-        '<p><b>Cabang:</b> ' +
-        esc(t.branch) +
-        '</p>' +
-
-        '<p><b>Masuk:</b> ' +
-        esc(new Date(t.time).toLocaleString('id-ID')) +
-        '</p>' +
-
-        (pickup
-            ? '<p><b>Permintaan:</b> ' +
-              esc(new Date().toLocaleString('id-ID')) +
-              '</p>'
-            : ''
-        ) +
-
-        '<div class="qr"></div>' +
-
-        '<p style="text-align:center">' +
-        (pickup
-            ? 'Serahkan ke petugas untuk pengambilan.'
-            : 'Simpan untuk Scan Out.'
-        ) +
-        '</p>' +
-
-        '</div>';
-}
+function renderGroups(){if(role!=='user4')return;$('groupEditor').innerHTML=state.groups.map(g=>'<div class="groupbox" data-group="'+g.id+'"><div class="grouphead"><b>ID '+g.id+'</b><button class="danger" type="button" data-remove="'+g.id+'">Hapus Group</button></div><label>Nama Group</label><input class="group-name" maxlength="60" value="'+esc(g.name)+'"><div class="row"><div><label>Cabang (satu per baris)</label><textarea class="group-branches">'+esc(g.branches.join('\n'))+'</textarea></div><div><label>Maks. Baris</label><select class="group-rows">'+[1,2,3].map(n=>'<option value="'+n+'"'+(g.maxRows===n?' selected':'')+'>'+n+'</option>').join('')+'</select></div></div></div>').join('')}
+function readGroupEditor(){return [...document.querySelectorAll('.groupbox')].map(box=>({id:Number(box.dataset.group),name:clean(box.querySelector('.group-name').value),branches:box.querySelector('.group-branches').value.split(/\r?\n/).map(clean).filter(Boolean),maxRows:Number(box.querySelector('.group-rows').value)}))}
+function validateGroups(groups){if(!groups.length)throw Error('Minimal satu grup harus tersedia.');const ids=new Set(),names=new Set(),branches=new Set();for(const g of groups){if(!Number.isSafeInteger(g.id)||g.id<1||ids.has(g.id))throw Error('ID grup tidak valid/duplikat.');ids.add(g.id);if(!g.name||names.has(norm(g.name)))throw Error('Nama grup kosong/duplikat.');names.add(norm(g.name));if(![1,2,3].includes(g.maxRows))throw Error('Maksimal baris harus 1 sampai 3.');for(const b of g.branches){if(branches.has(norm(b)))throw Error('Cabang duplikat: '+b);branches.add(norm(b))}}for(const t of state.tickets){const g=groups.find(x=>x.id===t.group);if(!g)throw Error('Group '+t.group+' masih memiliki kendaraan aktif.');if(Number(t.pos)>g.maxRows)throw Error('Baris '+t.pos+' pada '+g.name+' masih ditempati. Maksimal baris tidak boleh dikurangi.');if(!g.branches.some(b=>norm(b)===norm(t.branch)))throw Error('Cabang '+t.branch+' masih digunakan tiket aktif di '+g.name+'.')}}
+$('addGroup').addEventListener('click',()=>{if(role!=='user4')return;const groups=readGroupEditor();const id=Math.max(0,...groups.map(g=>g.id))+1;groups.push({id,name:'Group '+id,branches:[],maxRows:3});state.groups=groups;renderGroups();msg('groupMsg','Group '+id+' ditambahkan di editor. Klik Simpan Konfigurasi untuk menyimpan.')});
+$('groupEditor').addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b||role!=='user4')return;const id=Number(b.dataset.remove);if(state.tickets.some(t=>t.group===id))return msg('groupMsg','Group ini masih memiliki kendaraan aktif.',true);if(!confirm('Hapus Group '+id+' dari konfigurasi?'))return;state.groups=readGroupEditor().filter(g=>g.id!==id);renderGroups();msg('groupMsg','Group dihapus dari editor. Klik Simpan Konfigurasi.')});
+$('saveGroups').addEventListener('click',()=>{if(role!=='user4')return;try{const next=readGroupEditor();validateGroups(next);const old=state.groups;state.groups=next;if(!save()){state.groups=old;return}renderGroups();showBranch();render();msg('groupMsg','Konfigurasi berhasil disimpan.')}catch(err){msg('groupMsg',err.message,true)}});
+function render(){if(!role)return;$('used').textContent=state.tickets.length;$('empty').textContent=105-state.tickets.length;$('active').textContent=new Set(state.tickets.map(t=>t.col)).size;let h='';for(let col=1;col<=35;col++){const id=blockGroup(col),g=groupById(id),color=palette[(Number(id||1)-1)%palette.length];h+='<div class="bay"><b>Blok I-'+String(col).padStart(2,'0')+(g?' · '+esc(g.name):'')+'</b>';for(let pos=1;pos<=3;pos++){const t=at(col,pos),blocked=g&&pos>g.maxRows&&!t;h+='<div class="slot '+(blocked?'blocked':t?'':'free')+'" style="'+(t?'background:'+color:'')+'">Baris '+pos+': '+(t?esc(t.plate):blocked?'Tidak tersedia':'Kosong')+'</div>'}h+='</div>'}$('grid').innerHTML=h;const q=norm($('search').value);$('rows').innerHTML=state.tickets.filter(t=>norm([t.id,t.plate,t.owner,t.branch,t.model,t.color,fullLoc(t)].join(' ')).includes(q)).slice().reverse().map(t=>'<tr><td>'+esc(t.id)+'</td><td>'+esc(t.plate)+'<br>'+esc(t.model||'-')+' · '+esc(t.color||'-')+'<br>'+esc(t.owner)+'</td><td>'+esc(groupName(t.group))+'<br>'+esc(t.branch)+'</td><td>'+loc(t)+'</td><td><button data-act="pickup" data-id="'+esc(t.id)+'">Ambil</button><button data-act="print" data-id="'+esc(t.id)+'">Cetak</button><button class="danger" data-act="out" data-id="'+esc(t.id)+'">Keluar</button></td></tr>').join('')||'<tr><td colspan="5">Belum ada kendaraan aktif.</td></tr>'}
+function ticketHtml(t,pickup){return '<div class="ticket"><h2>'+(pickup?'TIKET PENGAMBILAN':'TIKET MASUK PARKIR')+'</h2><p style="text-align:center">'+esc(t.id)+'</p><div class="big">'+loc(t)+'</div><p style="text-align:center">'+fullLoc(t)+' · '+esc(groupName(t.group))+'</p><hr><p><b>Nomor Rangka:</b> '+esc(t.plate)+'</p><p><b>Model:</b> '+esc(t.model||findMaster(t.plate)?.model||'-')+'</p><p><b>Warna:</b> '+esc(t.color||findMaster(t.plate)?.color||'-')+'</p><p><b>Nama:</b> '+esc(t.owner)+'</p><p><b>Cabang:</b> '+esc(t.branch)+'</p><p><b>Masuk:</b> '+esc(new Date(t.time).toLocaleString('id-ID'))+'</p>'+(pickup?'<p><b>Permintaan:</b> '+esc(new Date().toLocaleString('id-ID'))+'</p>':'')+'<div class="qr"></div><p style="text-align:center">'+(pickup?'Serahkan ke petugas untuk pengambilan.':'Simpan untuk Scan Out.')+'</p></div>'}
 function drawQR(parent,id){const el=parent.querySelector('.qr');if(typeof QRCode==='undefined'){el.textContent=id;return}try{new QRCode(el,{text:id,width:145,height:145})}catch{el.textContent=id}}
 function printTicket(t,pickup){$('printArea').innerHTML=ticketHtml(t,pickup);drawQR($('printArea'),t.id);setTimeout(()=>window.print(),250)}
-function entryPreview(t){$('ticketView').innerHTML=ticketHtml(t,false)+'<button class="primary" id="printEntry">Cetak Tiket Masuk</button>';drawQR($('ticketView'),t.id);$('printEntry').onclick=()=>printTicket(t,false)}
-function pickupTicket(raw){const t=find(raw);if(!t)return msg('pickupResult','Nomor tiket / Nomor Rangka tidak ditemukan atau sudah keluar.',true);$('pickupResult').innerHTML=ticketHtml(t,true)+'<button class="primary" id="printPickup">Cetak Tiket Pengambilan</button>';drawQR($('pickupResult'),t.id);$('printPickup').onclick=()=>printTicket(t,true)}
-function lookupOut(raw){const t=find(raw);if(!t)return msg('outResult','Nomor tiket / Nomor Rangka tidak ditemukan atau sudah keluar.',true);$('outResult').innerHTML='<div class="notice"><b>'+esc(t.plate)+'</b><p>'+esc(t.owner)+'<br>'+esc(t.branch)+' · Group '+t.group+'<br>'+fullLoc(t)+'</p><button class="primary" id="confirmOut">Konfirmasi keluar & kosongkan slot</button></div>';$('confirmOut').onclick=()=>{const current=state.tickets.find(x=>x.id===t.id);if(!current)return msg('outResult','Tiket tidak aktif.',true);if(!confirm('Keluarkan '+current.plate+' dari '+fullLoc(current)+'?'))return;const old=state.tickets;state.tickets=old.filter(x=>x.id!==current.id);if(!save()){state.tickets=old;return}$('outCode').value='';$('ticketView').innerHTML='';msg('outResult','Scan Out berhasil. '+fullLoc(current)+' kosong.');render()}}
-async function stopCamera(){if(camera){if(scanning){try{await camera.stop()}catch{}scanning=false}try{camera.clear()}catch{}camera=null}}
-function switchTab(tab){if(!role||!access[role].includes(tab))return;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+tab);if(tab!=='keluar')stopCamera()}
-function setRole(next,name=null){role=next;currentUser=name;$('loginScreen').hidden=!!role;$('app').hidden=!role;$('sessionInfo').hidden=!role;if(role){$('roleLabel').textContent=name+' · '+role.toUpperCase();document.querySelectorAll('.tabs button').forEach(b=>b.hidden=!access[role].includes(b.dataset.tab));fillBranches();render();updateMasterInfo();if(role==='user4')renderAccounts();switchTab('masuk')}else{stopCamera();$('loginForm').reset();$('loginMsg').innerHTML=''}}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=clean($('username').value).toLowerCase(),p=$('password').value;const account=accounts.find(a=>a.name.toLowerCase()===u&&a.password===p);if(account)setRole(account.level,account.name);else msg('loginMsg','Username atau password salah.',true)});
-$('logout').addEventListener('click',()=>setRole(null));
-document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('accountForm').addEventListener('submit',e=>{e.preventDefault();if(role!=='user4')return;const name=clean($('accountName').value),password=$('accountPassword').value,level=$('accountLevel').value;if(!/^[A-Za-z0-9._-]{3,40}$/.test(name)||password.length<8||!access[level])return msg('accountMessage','Username atau password tidak valid.',true);const existing=accounts.find(a=>a.name.toLowerCase()===name.toLowerCase());if(existing){if(existing.name===currentUser&&level!=='user4')return msg('accountMessage','Akun yang sedang dipakai tidak boleh menurunkan akses sendiri.',true);if(existing.level==='user4'&&level!=='user4'&&accounts.filter(a=>a.level==='user4').length===1)return msg('accountMessage','Harus ada minimal satu User 4.',true);existing.password=password;existing.level=level}else accounts.push({name,password,level});if(saveAccounts()){renderAccounts();$('accountForm').reset();msg('accountMessage','Akun berhasil disimpan.')}});
-$('accountRows').addEventListener('click',e=>{if(role!=='user4')return;const b=e.target.closest('button');if(!b)return;const name=b.dataset.edit||b.dataset.delete,a=accounts.find(x=>x.name===name);if(!a)return;if(b.dataset.edit){$('accountName').value=a.name;$('accountLevel').value=a.level;$('accountPassword').value='';$('accountPassword').focus();msg('accountMessage','Masukkan password baru untuk memperbarui akun '+a.name+'.');return}if(a.name===currentUser)return msg('accountMessage','Tidak bisa menghapus akun yang sedang login.',true);if(a.level==='user4'&&accounts.filter(x=>x.level==='user4').length===1)return msg('accountMessage','Harus ada minimal satu User 4.',true);if(!confirm('Hapus akun '+a.name+'?'))return;accounts=accounts.filter(x=>x!==a);if(saveAccounts())renderAccounts()});
-$('inForm').addEventListener('submit',e=>{e.preventDefault();if(!role)return;const plate=clean($('plate').value).toUpperCase(),owner=clean($('owner').value),record=findMaster(plate),branch=record?.branch||'',g=groupOf(branch);if(!/^[A-Z0-9]{17}$/.test(plate))return msg('inMsg','Nomor Rangka harus tepat 17 karakter huruf/angka tanpa spasi.',true);if(!record)return msg('inMsg','Nomor Rangka tidak ada di database Excel terakhir.',true);if(!g)return msg('inMsg','Cabang '+branch+' belum didaftarkan di Group Konfigurasi.',true);if(!plate||!owner||!g)return msg('inMsg','Lengkapi data dan cabang.',true);if(state.tickets.some(t=>norm(t.plate)===norm(plate)))return msg('inMsg','Nomor Rangka masih memiliki tiket aktif.',true);const slot=allocate(g);if(!slot)return msg('inMsg','Slot penuh untuk Group '+g,true);const t = {     id: 'PK-' + String(state.seq + 1).padStart(5, '0'),     plate,     owner,     branch,     model: record?.model || '',     color: record?.color || '',     group: g,     ...slot,     time: new Date().toISOString() };state.tickets.push(t);state.seq++;if(!save()){state.tickets.pop();state.seq--;return}msg('inMsg','Tiket dibuat: '+fullLoc(t));entryPreview(t);$('inForm').reset();showBranch();render()});
+function entryPreview(t){$('ticketView').innerHTML=ticketHtml(t,false)+'<button class="primary" id="printEntry" type="button">Cetak Tiket Masuk</button>';drawQR($('ticketView'),t.id);$('printEntry').onclick=()=>printTicket(t,false)}
+function pickupTicket(raw){const t=find(raw);if(!t)return msg('pickupResult','Nomor tiket / Nomor Rangka tidak ditemukan atau sudah keluar.',true);$('pickupResult').innerHTML=ticketHtml(t,true)+'<button class="primary" id="printPickup" type="button">Cetak Tiket Pengambilan</button>';drawQR($('pickupResult'),t.id);$('printPickup').onclick=()=>printTicket(t,true)}
+function lookupOut(raw){const t=find(raw);if(!t)return msg('outResult','Nomor tiket / Nomor Rangka tidak ditemukan atau sudah keluar.',true);$('outResult').innerHTML='<div class="notice"><b>'+esc(t.plate)+'</b><p>'+esc(t.owner)+'<br>'+esc(t.model||'-')+' · '+esc(t.color||'-')+'<br>'+esc(t.branch)+' · '+esc(groupName(t.group))+'<br>'+fullLoc(t)+'</p><button class="primary" id="confirmOut">Konfirmasi keluar & kosongkan slot</button></div>';$('confirmOut').onclick=()=>{const current=state.tickets.find(x=>x.id===t.id);if(!current)return msg('outResult','Tiket tidak aktif.',true);if(!confirm('Keluarkan '+current.plate+' dari '+fullLoc(current)+'?'))return;const old=state.tickets;state.tickets=old.filter(x=>x.id!==current.id);if(!save()){state.tickets=old;return}$('outCode').value='';$('ticketView').innerHTML='';msg('outResult','Scan Out berhasil. '+fullLoc(current)+' kosong.');render()}}
+$('inForm').addEventListener('submit',e=>{e.preventDefault();if(!role)return;const plate=clean($('plate').value).toUpperCase(),owner=clean($('owner').value),record=findMaster(plate),branch=record?.branch||'',group=groupOf(branch);if(!/^[A-Z0-9]{17}$/.test(plate))return msg('inMsg','Nomor Rangka harus 17 huruf/angka.',true);if(!record)return msg('inMsg','Nomor Rangka tidak ditemukan dalam database Excel terakhir.',true);if(!group)return msg('inMsg','Cabang '+branch+' belum dimasukkan ke Group Konfigurasi.',true);if(!owner)return msg('inMsg','Nama pengemudi wajib diisi.',true);if(state.tickets.some(t=>norm(t.plate)===norm(plate)))return msg('inMsg','Nomor Rangka masih memiliki tiket aktif.',true);const slot=allocate(group);if(!slot)return msg('inMsg','Tidak ada slot tersedia untuk '+groupName(group),true);const t={id:'PK-'+String(state.seq+1).padStart(5,'0'),plate,owner,branch,model:record.model||'',color:record.color||'',group,...slot,time:new Date().toISOString()};state.tickets.push(t);state.seq++;if(!save()){state.tickets.pop();state.seq--;return}msg('inMsg','Tiket dibuat: '+fullLoc(t));entryPreview(t);$('inForm').reset();showBranch();render()});
 $('outForm').addEventListener('submit',e=>{e.preventDefault();lookupOut($('outCode').value)});
 $('pickupForm').addEventListener('submit',e=>{e.preventDefault();pickupTicket($('pickupCode').value)});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const t=state.tickets.find(x=>x.id===b.dataset.id);if(!t)return;if(b.dataset.act==='print')return printTicket(t,false);if(b.dataset.act==='pickup'){switchTab('ambil');$('pickupCode').value=t.plate;pickupTicket(t.id)}else{switchTab('keluar');$('outCode').value=t.plate;lookupOut(t.id)}});
 $('search').addEventListener('input',render);
-$('saveGroups').addEventListener('click',()=>{if(role!=='user4')return;const groups={1:[],2:[],3:[]},seen=new Set();for(let g=1;g<=3;g++)for(const b of $('b'+g).value.split(/\r?\n/).map(clean).filter(Boolean)){if(seen.has(norm(b)))return msg('groupMsg','Cabang duplikat: '+b,true);seen.add(norm(b));groups[g].push(b)}for(const t of state.tickets)if(!groups[t.group].some(b=>norm(b)===norm(t.branch)))return msg('groupMsg','Cabang '+t.branch+' masih digunakan tiket aktif.',true);const old=state.groups;state.groups=groups;if(!save()){state.groups=old;return}fillBranches();msg('groupMsg','Konfigurasi tersimpan.')});
-$('reset').addEventListener('click',()=>{if(role!=='user4'||!confirm('Kosongkan seluruh parkir?'))return;const old=state.tickets;state.tickets=[];if(!save()){state.tickets=old;return}render();msg('backupMsg','Parkir dikosongkan.')});
+function updateMasterInfo(){$('masterInfo').textContent='Database aktif: '+master.filename+' | '+Object.keys(master.records).length+' Nomor Rangka | '+(master.uploadedAt?new Date(master.uploadedAt).toLocaleString('id-ID'):'Belum ada')}
+$('uploadMaster').addEventListener('click',async()=>{if(role!=='user4')return;const file=$('masterFile').files[0];if(!file)return msg('masterMessage','Pilih file Excel.',true);if(!/\.xlsx?$/i.test(file.name)||file.size>15*1024*1024)return msg('masterMessage','File harus .xlsx/.xls, maksimal 15 MB.',true);if(typeof XLSX==='undefined')return msg('masterMessage','Library Excel tidak termuat.',true);try{const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];if(!ws)throw Error('Sheet pertama tidak ada.');const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:false}),head=(rows[0]||[]).map(norm),vi=head.indexOf('NOMORRANGKA'),bi=head.indexOf('CABANG'),mi=head.indexOf('MODEL'),wi=head.indexOf('WARNA');if([vi,bi,mi,wi].some(x=>x<0))throw Error('Header wajib: Nomor Rangka, Cabang, Model, Warna.');const records=Object.create(null);let count=0;for(let i=1;i<rows.length;i++){const vin=norm(rows[i]?.[vi]),branch=clean(rows[i]?.[bi]);if(!vin&&!branch)continue;if(!/^[A-Z0-9]{17}$/.test(vin)||!branch)throw Error('Nomor Rangka/Cabang tidak valid pada baris '+(i+1));if(Object.hasOwn(records,vin))throw Error('Nomor Rangka duplikat baris '+(i+1));records[vin]={branch,model:clean(rows[i]?.[mi]),color:clean(rows[i]?.[wi])};count++}if(!count)throw Error('File tidak memiliki data.');if(!confirm('Ganti seluruh database dengan '+count+' Nomor Rangka?'))return;const next={records,filename:file.name,uploadedAt:new Date().toISOString()};localStorage.setItem(MASTER_KEY,JSON.stringify(next));master=next;updateMasterInfo();showBranch();msg('masterMessage','Database terbaru berhasil dimuat: '+count+' Nomor Rangka.')}catch(err){msg('masterMessage','Upload gagal: '+(err.message||String(err)),true)}});
+function renderAccounts(){if(role!=='user4')return;$('accountRows').innerHTML=accounts.map(a=>'<tr><td>'+esc(a.name)+'</td><td>'+esc(a.level.toUpperCase())+'</td><td><button data-edit="'+esc(a.name)+'">Edit</button><button class="danger" data-delete="'+esc(a.name)+'">Hapus</button></td></tr>').join('')}
+function saveAccounts(){try{localStorage.setItem(ACCOUNTS_KEY,JSON.stringify(accounts));return true}catch{msg('accountMessage','Gagal menyimpan akun.',true);return false}}
+$('accountForm').addEventListener('submit',e=>{e.preventDefault();if(role!=='user4')return;const name=clean($('accountName').value),password=$('accountPassword').value,level=$('accountLevel').value;if(!/^[A-Za-z0-9._-]{3,40}$/.test(name)||password.length<8||!access[level])return msg('accountMessage','Username/password tidak valid.',true);const a=accounts.find(x=>x.name.toLowerCase()===name.toLowerCase());if(a){if(a.name===currentUser&&level!=='user4')return msg('accountMessage','Tidak boleh menurunkan hak akses sendiri.',true);if(a.level==='user4'&&level!=='user4'&&accounts.filter(x=>x.level==='user4').length===1)return msg('accountMessage','Minimal satu User 4.',true);a.password=password;a.level=level}else accounts.push({name,password,level});if(saveAccounts()){renderAccounts();$('accountForm').reset();msg('accountMessage','Akun disimpan.')}});
+$('accountRows').addEventListener('click',e=>{if(role!=='user4')return;const b=e.target.closest('button');if(!b)return;const a=accounts.find(x=>x.name===(b.dataset.edit||b.dataset.delete));if(!a)return;if(b.dataset.edit){$('accountName').value=a.name;$('accountLevel').value=a.level;$('accountPassword').value='';$('accountPassword').focus();return msg('accountMessage','Masukkan password baru untuk memperbarui akun.')}if(a.name===currentUser||a.level==='user4'&&accounts.filter(x=>x.level==='user4').length===1)return msg('accountMessage','Akun ini tidak boleh dihapus.',true);if(!confirm('Hapus akun '+a.name+'?'))return;accounts=accounts.filter(x=>x!==a);if(saveAccounts())renderAccounts()});
+$('reset').addEventListener('click',()=>{if(role!=='user4'||!confirm('Kosongkan semua tiket aktif?'))return;const old=state.tickets;state.tickets=[];if(!save()){state.tickets=old;return}render();msg('backupMsg','Parkir dikosongkan.')});
 $('export').addEventListener('click',()=>{if(role!=='user4')return;const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='backup-ParkingRPSunter.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('import').addEventListener('click',()=>{if(role==='user4')$('importFile').click()});
-$('importFile').addEventListener('change',async e=>{if(role!=='user4')return;const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.groups||![1,2,3].every(g=>Array.isArray(d.groups[g]))||!Array.isArray(d.tickets)||d.tickets.length>105||!Number.isSafeInteger(d.seq))throw Error('Format tidak valid');const used=new Set();for(const t of d.tickets){if({A:1,B:2,C:3}[t.pos])t.pos={A:1,B:2,C:3}[t.pos];if(!Number.isInteger(t.col)||t.col<1||t.col>35||![1,2,3].includes(t.pos)||![1,2,3].includes(t.group)||typeof t.plate!=='string'||typeof t.id!=='string'||typeof t.owner!=='string'||typeof t.branch!=='string'||!d.groups[t.group].some(b=>norm(b)===norm(t.branch))||d.tickets.some(x=>x.col===t.col&&x.group!==t.group))throw Error('Data slot atau grup tidak valid');const k=t.col+'-'+t.pos;if(used.has(k))throw Error('Slot ganda');used.add(k)}if(!confirm('Ganti data lokal dengan cadangan?'))return;const old=state;state=d;if(!save()){state=old;return}fillBranches();render();msg('backupMsg','Impor berhasil.')}catch(err){msg('backupMsg','Impor gagal: '+err.message,true)}finally{e.target.value=''}});
+$('importFile').addEventListener('change',async e=>{if(role!=='user4')return;const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.tickets)||!Number.isSafeInteger(d.seq)||d.seq<0||d.tickets.length>105||!d.groups)throw Error('Struktur tidak valid.');if(!Array.isArray(d.groups)){d.groups=Object.keys(d.groups).filter(k=>/^\d+$/.test(k)).map(k=>({id:Number(k),name:'Group '+k,branches:d.groups[k],maxRows:Number(k)===3?2:3}))}const used=new Set();for(const t of d.tickets){if({A:1,B:2,C:3}[t.pos])t.pos={A:1,B:2,C:3}[t.pos];if(!Number.isInteger(t.col)||t.col<1||t.col>35||![1,2,3].includes(Number(t.pos))||typeof t.plate!=='string'||typeof t.id!=='string'||typeof t.branch!=='string'||typeof t.owner!=='string'||d.tickets.some(x=>x.col===t.col&&x.group!==t.group))throw Error('Data tiket tidak valid.');const k=t.col+'-'+t.pos;if(used.has(k))throw Error('Slot ganda.');used.add(k)}const previous=state;state=d;try{validateGroups(state.groups)}finally{state=previous}if(!confirm('Ganti data parkir dan konfigurasi grup dengan cadangan?'))return;state=d;if(!save()){state=previous;return}render();renderGroups();showBranch();msg('backupMsg','Impor berhasil.')}catch(err){msg('backupMsg','Impor gagal: '+err.message,true)}finally{e.target.value=''}});
+async function stopCamera(){if(camera){if(scanning){try{await camera.stop()}catch{}scanning=false}try{camera.clear()}catch{}camera=null}}
 $('startCamera').addEventListener('click',async()=>{if(!role||!access[role].includes('keluar')||scanning)return;if(typeof Html5Qrcode==='undefined')return msg('outResult','Library scanner tidak termuat.',true);try{camera=new Html5Qrcode('reader');await camera.start({facingMode:'environment'},{fps:10,qrbox:220},async text=>{if(!scanning)return;await stopCamera();$('outCode').value=text;lookupOut(text)},()=>{});scanning=true}catch(err){msg('outResult','Kamera gagal: '+(err.message||String(err)),true);await stopCamera()}});
 $('stopCamera').addEventListener('click',stopCamera);window.addEventListener('pagehide',stopCamera);
+function switchTab(tab){if(!role||!access[role].includes(tab))return;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='panel-'+tab);if(tab==='grup')renderGroups();if(tab!=='keluar')stopCamera()}
+function setRole(next,name=null){role=next;currentUser=name;$('loginScreen').hidden=!!role;$('app').hidden=!role;$('sessionInfo').hidden=!role;if(role){$('roleLabel').textContent=name+' · '+role.toUpperCase();document.querySelectorAll('.tabs button').forEach(b=>b.hidden=!access[role].includes(b.dataset.tab));render();showBranch();updateMasterInfo();if(role==='user4')renderAccounts();switchTab('masuk')}else{stopCamera();$('loginForm').reset();$('loginMsg').innerHTML=''}}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=clean($('username').value).toLowerCase(),p=$('password').value,a=accounts.find(x=>x.name.toLowerCase()===u&&x.password===p);if(a)setRole(a.level,a.name);else msg('loginMsg','Username atau password salah.',true)});
+$('logout').addEventListener('click',()=>setRole(null));document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 setRole(null);
 })();
 </script>
