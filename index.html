@@ -115,6 +115,12 @@ $('uploadMaster').addEventListener('click',async()=>{
   const headers=(rows[0]||[]).map(x=>norm(x));
   const vinCol=headers.findIndex(x=>x==='NOMORRANGKA');
   const branchCol=headers.findIndex(x=>x==='CABANG');
+  const modelCol = headers.findIndex(x => x === 'MODEL');
+  const colorCol = headers.findIndex(x => x === 'WARNA');
+
+  if (modelCol < 0 || colorCol < 0) {
+    throw Error('Kolom Model dan Warna wajib tersedia di Excel.');
+  }
   if(vinCol<0||branchCol<0)throw Error('Header wajib: Nomor Rangka dan Cabang.');
   const records={};let count=0;
   for(let i=1;i<rows.length;i++){
@@ -123,7 +129,7 @@ $('uploadMaster').addEventListener('click',async()=>{
    if(!/^[A-Z0-9]{17}$/.test(vin))throw Error('Nomor Rangka tidak valid pada baris '+(i+1));
    if(!branch)throw Error('Cabang kosong pada baris '+(i+1));
    if(records[vin])throw Error('Nomor Rangka duplikat pada baris '+(i+1)+': '+vin);
-   records[vin]={branch};count++;
+   records[vin] = {     branch: branch,     model: clean(rows[i]?.[modelCol]),     color: clean(rows[i]?.[colorCol]) };count++;
   }
   if(!count)throw Error('Tidak ada data yang valid.');
   if(!confirm('Ganti SELURUH database lama dengan '+count+' Nomor Rangka dari '+file.name+'?'))return;
