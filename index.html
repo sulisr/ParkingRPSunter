@@ -55,7 +55,43 @@ function at(col,pos){return state.tickets.find(t=>t.col===col&&Number(t.pos)===p
 function blockGroup(col){return state.tickets.find(t=>t.col===col)?.group??null}
 function loc(t){return 'I-'+String(t.col).padStart(2,'0')+'-'+t.pos}
 function fullLoc(t){return 'Blok I-'+String(t.col).padStart(2,'0')+', Baris '+t.pos}
-function allocate(g){for(let col=1;col<=35;col++)if(blockGroup(col)===g)for(const pos of [1,2,3])if(!at(col,pos))return{col,pos};for(let col=1;col<=35;col++)if(blockGroup(col)===null)return{col,pos:1};return null}
+function allocate(g) {
+    // Group 3 hanya boleh menggunakan baris 1 dan 2
+    const allowedPositions = g === 3
+        ? [1, 2]
+        : [1, 2, 3];
+
+    // Prioritaskan blok yang sudah digunakan group sama
+    for (let col = 1; col <= 35; col++) {
+
+        if (blockGroup(col) === g) {
+
+            for (const pos of allowedPositions) {
+
+                if (!at(col, pos)) {
+                    return { col, pos };
+                }
+
+            }
+        }
+    }
+
+    // Jika blok group penuh, cari blok yang masih kosong
+    for (let col = 1; col <= 35; col++) {
+
+        if (blockGroup(col) === null) {
+
+            return {
+                col: col,
+                pos: 1
+            };
+
+        }
+    }
+
+    // Tidak ada lokasi tersedia
+    return null;
+}
 function find(raw){const k=norm(raw);return k?state.tickets.find(t=>norm(t.id)===k||norm(t.plate)===k):null}
 const MASTER_KEY='parkingrp_vin_master_v1';
 let master;try{master=JSON.parse(localStorage.getItem(MASTER_KEY))}catch{}
