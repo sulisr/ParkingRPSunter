@@ -1,557 +1,349 @@
 <!doctype html>
 <html lang="id">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ParkirCluster | Sistem Tiket Parkir</title>
-    <style>
-        :root {
-            font-family: Inter, system-ui, Arial, sans-serif;
-            color: #17233b;
-            background: #f4f7fb
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0
-        }
-
-        header {
-            background: #102c50;
-            color: white;
-            padding: 22px max(20px, calc((100vw - 1180px)/2))
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 25px
-        }
-
-        header p {
-            margin: 5px 0 0;
-            color: #bdd2e8
-        }
-
-        main {
-            max-width: 1180px;
-            margin: 24px auto;
-            padding: 0 18px
-        }
-
-        .banner {
-            background: #fff3d6;
-            border: 1px solid #e9ce86;
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 13px
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 18px
-        }
-
-        .stat,
-        .card {
-            background: white;
-            border: 1px solid #e0e7f0;
-            border-radius: 14px;
-            box-shadow: 0 3px 12px #14294a08
-        }
-
-        .stat {
-            padding: 17px
-        }
-
-        .stat strong {
-            font-size: 27px;
-            display: block;
-            color: #163b66
-        }
-
-        .stat span {
-            font-size: 13px;
-            color: #607086
-        }
-
-        .layout {
-            display: grid;
-            grid-template-columns: 360px 1fr;
-            gap: 18px
-        }
-
-        .card {
-            padding: 20px;
-            margin-bottom: 18px
-        }
-
-        h2 {
-            font-size: 17px;
-            margin: 0 0 16px
-        }
-
-        h3 {
-            font-size: 14px;
-            margin: 18px 0 9px
-        }
-
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 650;
-            margin: 12px 0 5px
-        }
-
-        input,
-        select,
-        textarea {
-            width: 100%;
-            border: 1px solid #cbd5e1;
-            border-radius: 9px;
-            padding: 11px;
-            font: inherit;
-            background: white;
-            color: #17233b
-        }
-
-        textarea {
-            min-height: 110px;
-            resize: vertical
-        }
-
-        button {
-            border: 0;
-            border-radius: 9px;
-            padding: 11px 14px;
-            font: inherit;
-            font-weight: 650;
-            cursor: pointer;
-            background: #e8eff7;
-            color: #193f6c
-        }
-
-        button.primary {
-            background: #1768b5;
-            color: white
-        }
-
-        button.danger {
-            background: #fff0ef;
-            color: #b42318
-        }
-
-        button:disabled {
-            opacity: .5;
-            cursor: not-allowed
-        }
-
-        .row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap
-        }
-
-        .row>* {
-            flex: 1
-        }
-
-        .muted {
-            font-size: 12px;
-            color: #68778b
-        }
-
-        .notice {
-            padding: 11px;
-            border-radius: 9px;
-            background: #eef6ff;
-            font-size: 13px;
-            margin: 12px 0
-        }
-
-        .notice.error {
-            background: #fff0ee;
-            color: #a12b1f
-        }
-
-        .notice.ok {
-            background: #eaf8ee;
-            color: #176536
-        }
-
-        .legend {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 12px;
-            margin: 12px 0
-        }
-
-        .dot {
-            display: inline-block;
-            width: 11px;
-            height: 11px;
-            border-radius: 3px;
-            margin-right: 4px
-        }
-
-        .g1 {
-            background: #d8eafe;
-            color: #165ca8
-        }
-
-        .g2 {
-            background: #dff5e5;
-            color: #1c7b42
-        }
-
-        .g3 {
-            background: #fbe6d7;
-            color: #a7511e
-        }
-
-        .free {
-            background: #f1f4f8;
-            color: #64748b
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 9px
-        }
-
-        .bay {
-            border: 1px solid #dbe3ed;
-            border-radius: 10px;
-            padding: 8px;
-            min-width: 0
-        }
-
-        .baytitle {
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 6px
-        }
-
-        .slot {
-            font-size: 11px;
-            border-radius: 5px;
-            padding: 6px 3px;
-            margin: 3px 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: center
-        }
-
-        .slot small {
-            display: block;
-            font-size: 9px;
-            opacity: .8
-        }
-
-        .sectionhead {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap
-        }
-
-        .tablewrap {
-            overflow: auto
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            font-size: 12px
-        }
-
-        th,
-        td {
-            border-bottom: 1px solid #e5ebf2;
-            padding: 10px 8px;
-            text-align: left
-        }
-
-        th {
-            color: #63758b
-        }
-
-        td button {
-            padding: 6px 8px;
-            font-size: 11px
-        }
-
-        .ticket {
-            border: 2px dashed #9ab4d1;
-            padding: 18px;
-            border-radius: 12px;
-            margin-top: 14px;
-            background: #fafdff
-        }
-
-        .ticket h2 {
-            text-align: center;
-            margin-bottom: 5px
-        }
-
-        .ticket .big {
-            font-size: 36px;
-            font-weight: 850;
-            text-align: center;
-            color: #155fa9;
-            margin: 8px
-        }
-
-        .ticket p {
-            margin: 6px 0
-        }
-
-        .ticket hr {
-            border: 0;
-            border-top: 1px dashed #aac0d8;
-            margin: 14px 0
-        }
-
-        .ticket .code {
-            font-size: 12px;
-            text-align: center;
-            color: #64748b
-        }
-
-        .hidden {
-            display: none !important
-        }
-
-        .actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 12px
-        }
-
-        .actions button {
-            flex: 1
-        }
-
-        footer {
-            text-align: center;
-            color: #8290a2;
-            font-size: 12px;
-            padding: 20px
-        }
-
-        @media(max-width:900px) {
-            .layout {
-                grid-template-columns: 1fr
-            }
-
-            .grid {
-                grid-template-columns: repeat(5, minmax(0, 1fr))
-            }
-        }
-
-        @media(max-width:560px) {
-            .stats {
-                grid-template-columns: repeat(2, 1fr)
-            }
-
-            .grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr))
-            }
-
-            .card {
-                padding: 14px
-            }
-        }
-
-        @media print {
-            body {
-                background: white
-            }
-
-            header,
-            main,
-            footer {
-                display: none !important
-            }
-
-            #printArea {
-                display: block !important;
-                max-width: 85mm;
-                margin: 0 auto;
-                color: black;
-                font-family: Arial, sans-serif
-            }
-
-            #printArea .ticket {
-                border: 2px dashed black;
-                background: white
-            }
-
-            #printArea button {
-                display: none
-            }
-        }
-
-        #printArea {
-            display: none
-        }
-
-        #reader {
-            max-width: 360px;
-            margin: 12px auto
-        }
-
-        #qrPreview,
-        #qrPrint {
-            display: flex;
-            justify-content: center;
-            margin: 12px auto
-        }
-
-        #qrPreview img,
-        #qrPrint img {
-            max-width: 150px
-        }
-
-        #scanResult {
-            margin-top: 12px
-        }
-
-        .scanbox {
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 12px;
-            margin-top: 10px;
-            background: #f8fbff
-        }
-
-        @media print {
-            #qrPrint {
-                display: flex !important
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParkingRPSunter | Tiket Parkir</title>
+  <style>
+    :root { font-family: Arial, sans-serif; color: #172b47; background: #f3f6fb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #102e52; color: white; padding: 20px 24px; }
+    header h1 { margin: 0; font-size: 23px; }
+    header p { margin: 5px 0 0; color: #c7d8e9; }
+    main { max-width: 1250px; padding: 18px; margin: auto; }
+    .warning { background: #fff4d8; padding: 12px; border: 1px solid #eed392; border-radius: 10px; margin-bottom: 14px; font-size: 13px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; }
+    button { border: 0; border-radius: 8px; padding: 10px 12px; background: #e5edf7; color: #193c64; cursor: pointer; font: inherit; }
+    button.primary, .tabs button.active { background: #1769b6; color: white; }
+    button.danger { color: #a5261d; background: #ffedeb; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #7cb5ef; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+    .stat, .card { background: white; border: 1px solid #dfe7f0; border-radius: 12px; padding: 16px; }
+    .stat strong { display: block; font-size: 25px; color: #155c9d; }
+    .stat span, .muted { color: #63748a; font-size: 12px; }
+    .layout { display: grid; grid-template-columns: 365px minmax(0, 1fr); gap: 16px; }
+    .card { margin-bottom: 14px; }
+    h2 { font-size: 17px; margin: 0 0 13px; }
+    label { display: block; font-size: 13px; font-weight: bold; margin: 11px 0 5px; }
+    input, select, textarea { display: block; width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; font: inherit; }
+    textarea { min-height: 85px; }
+    form button { margin-top: 12px; }
+    .panel[hidden] { display: none; }
+    .notice { padding: 10px; border-radius: 8px; margin: 12px 0; background: #e9f4ff; font-size: 13px; }
+    .notice.error { background: #ffedeb; color: #9e281e; }
+    .notice.ok { background: #e5f6ea; color: #166b39; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .bay { border: 1px solid #dce5ee; border-radius: 9px; padding: 7px; min-width: 0; }
+    .bay b { display: block; font-size: 12px; margin-bottom: 6px; }
+    .slot { border-radius: 5px; margin: 3px 0; padding: 6px 3px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .g1 { background: #dceaff; } .g2 { background: #dff5e6; } .g3 { background: #ffe8d8; } .free { background: #edf1f5; color: #68798c; }
+    .legend { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; font-size: 12px; }
+    .legend span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 4px; border-radius: 3px; background: var(--color); }
+    .tablewrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid #e5eaf1; text-align: left; }
+    td button { padding: 6px 8px; margin: 2px; font-size: 11px; }
+    .ticket { border: 2px dashed #91abc5; padding: 15px; border-radius: 10px; background: white; margin-top: 12px; }
+    .ticket h2, .ticket .large, .qr { text-align: center; }
+    .ticket .large { font-size: 27px; font-weight: 800; color: #155eaa; margin: 12px 0; }
+    .ticket p { margin: 7px 0; }
+    .qr { display: flex; justify-content: center; margin: 12px auto; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    #reader { max-width: 320px; margin: 12px auto; }
+    #printArea { display: none; }
+    @media(max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    @media(max-width: 550px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .stats { grid-template-columns: 1fr 1fr 1fr; } main { padding: 10px; } }
+    @media print { header, main { display: none !important; } #printArea { display: block !important; max-width: 85mm; margin: 0 auto; } .ticket { border-color: black; } }
+  </style>
 </head>
-
 <body>
-    <header>
-        <h1>🅿 ParkirCluster</h1>
-        <p>Sistem alokasi parkir berbasis grup cabang dan cetak tiket</p>
-    </header>
-    <main>
-        <div class="banner"><strong>Mode prototipe satu perangkat.</strong> Data tersimpan di browser perangkat ini saja
-            (localStorage), tidak tersinkron antar petugas. Jangan gunakan secara bersamaan di beberapa perangkat tanpa
-            database terpusat.</div>
-        <section class="stats">
-            <div class="stat"><strong id="used">0</strong><span>Slot terisi / 90</span></div>
-            <div class="stat"><strong id="empty">90</strong><span>Slot kosong</span></div>
-            <div class="stat"><strong id="active">0</strong><span>Kolom aktif / 30</span></div>
-            <div class="stat"><strong id="tickets">0</strong><span>Total tiket aktif</span></div>
-        </section>
-        <div class="layout">
-            <div>
-                <section class="card">
-                    <h2>1. Registrasi kendaraan</h2>
-                    <form id="form"><label for="plate">Nomor polisi kendaraan</label><input id="plate"
-                            placeholder="Contoh: B 1234 XYZ" maxlength="25" required><label for="owner">Nama pemilik /
-                            pengemudi</label><input id="owner" placeholder="Nama" maxlength="80" required><label
-                            for="branch">Cabang asal</label><select id="branch" required></select>
-                        <div class="notice" id="groupHint">Pilih cabang untuk melihat grup.</div><button class="primary"
-                            style="width:100%" type="submit">Alokasikan parkir & buat tiket</button>
-                    </form>
-                    <div id="message" aria-live="polite"></div>
-                    <div id="ticketView" class="hidden"></div>
-                </section>
-                <section class="card">
-                    <h2>2. Scan Out kendaraan</h2>
-                    <p class="muted">Gunakan kamera HP untuk QR atau scanner USB/Bluetooth. Scanner biasanya otomatis
-                        mengetik kode dan menekan Enter.</p>
-                    <div class="actions"><button id="startCamera" class="primary" type="button">📷 Mulai
-                            kamera</button><button id="stopCamera" type="button">Stop kamera</button></div>
-                    <div id="reader"></div><label for="scanCode">Kode tiket / scanner</label>
-                    <form id="scanForm"><input id="scanCode" placeholder="Scan QR atau ketik PK-00001"
-                            autocomplete="off" required><button class="primary" style="width:100%;margin-top:8px"
-                            type="submit">Cari tiket keluar</button></form>
-                    <div id="scanResult" aria-live="polite"></div>
-                </section>
-                <section class="card">
-                    <h2>3. Pengaturan cabang per grup</h2>
-                    <p class="muted">Isi nama cabang, satu cabang per baris. Nama cabang tidak boleh muncul di dua grup.
-                    </p><label for="branches1">Group 1</label><textarea id="branches1"
-                        placeholder="Cabang A&#10;Cabang B"></textarea><label for="branches2">Group 2</label><textarea
-                        id="branches2" placeholder="Cabang C&#10;Cabang D"></textarea><label for="branches3">Group
-                        3</label><textarea id="branches3" placeholder="Cabang E&#10;Cabang F"></textarea><button
-                        id="saveGroups" class="primary" type="button">Simpan pengaturan cabang</button>
-                    <p class="muted">Cabang yang sudah dipakai tiket aktif tidak dapat dipindah grup.</p>
-                </section>
-                <section class="card">
-                    <h2>4. Cadangan & pemulihan</h2>
-                    <div class="actions"><button id="export" type="button">Ekspor JSON</button><button id="importBtn"
-                            type="button">Impor JSON</button></div><input type="file" id="importFile"
-                        accept="application/json,.json" class="hidden">
-                    <p class="muted">Impor mengganti data di browser ini. Simpan cadangan sebelum impor.</p><button
-                        id="reset" class="danger" type="button">Kosongkan seluruh parkir</button>
-                </section>
-            </div>
-            <div>
-                <section class="card">
-                    <div class="sectionhead">
-                        <h2>Denah parkir: 30 kolom × 3 posisi</h2><select id="filter" style="width:auto">
-                            <option value="all">Semua grup</option>
-                            <option value="1">Group 1</option>
-                            <option value="2">Group 2</option>
-                            <option value="3">Group 3</option>
-                            <option value="free">Belum ditetapkan</option>
-                        </select>
-                    </div>
-                    <p class="muted">Urutan posisi: A = paling depan (wajib terisi dahulu), B = tengah, C = belakang.
-                        Grup kolom ditentukan oleh kendaraan di A.</p>
-                    <div class="legend"><span><i class="dot g1"></i>Group 1</span><span><i class="dot g2"></i>Group
-                            2</span><span><i class="dot g3"></i>Group 3</span><span><i
-                                class="dot free"></i>Kosong</span></div>
-                    <div class="grid" id="parkingGrid"></div>
-                </section>
-                <section class="card">
-                    <div class="sectionhead">
-                        <h2>Daftar tiket aktif</h2><input id="search" placeholder="Cari plat, nama, cabang..."
-                            style="width:240px;max-width:100%">
-                    </div>
-                    <div class="tablewrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Tiket</th>
-                                    <th>Plat / Nama</th>
-                                    <th>Cabang / Grup</th>
-                                    <th>Lokasi</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="ticketRows"></tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
-        </div>
-    </main>
-    <div id="printArea"></div>
-    <footer>ParkirCluster • Prototipe offline-first untuk GitHub Pages</footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-    <script>
-        (() => { 'use strict'; const KEY = 'parkircluster_v1'; const $ = id => document.getElementById(id); const clean = s => String(s || '').trim(); const norm = s => clean(s).toLocaleLowerCase('id'); const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); const initial = () => ({ groups: { 1: [], 2: [], 3: [] }, tickets: [], seq: 0 }); let state; try { state = JSON.parse(localStorage.getItem(KEY)) || initial() } catch { state = initial() } if (!valid(state)) state = initial(); function valid(s) { return s && s.groups && [1, 2, 3].every(g => Array.isArray(s.groups[g])) && Array.isArray(s.tickets) && Number.isSafeInteger(s.seq) && s.seq >= 0 && s.tickets.length <= 90 && s.tickets.every(t => Number.isInteger(t.col) && t.col >= 1 && t.col <= 30 && ['A', 'B', 'C'].includes(t.pos) && [1, 2, 3].includes(t.group) && typeof t.plate === 'string' && typeof t.branch === 'string' && typeof t.owner === 'string') && new Set(s.tickets.map(t => t.col + t.pos)).size === s.tickets.length } function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); return true } catch { show('Gagal menyimpan. Periksa ruang penyimpanan browser.', true); return false } } function show(text, error = false) { $('message').innerHTML = '<div class="notice ' + (error ? 'error' : 'ok') + '">' + esc(text) + '</div>' } function groupOf(branch) { for (let g = 1; g <= 3; g++)if (state.groups[g].some(b => norm(b) === norm(branch))) return g; return null } function at(col, pos) { return state.tickets.find(t => t.col === col && t.pos === pos) } function colGroup(col) { return at(col, 'A')?.group || null } function nextSlot(group) { for (let col = 1; col <= 30; col++) { if (colGroup(col) === group) { for (const pos of ['B', 'C']) if (!at(col, pos) && (pos === 'B' || at(col, 'B'))) return { col, pos } } } for (let col = 1; col <= 30; col++)if (!at(col, 'A') && !at(col, 'B') && !at(col, 'C')) return { col, pos: 'A' }; return null } function location(t) { return 'K' + String(t.col).padStart(2, '0') + '-' + t.pos } function groupLabel(g) { return 'Group ' + g } function fillBranches() { for (let g = 1; g <= 3; g++)$('branches' + g).value = state.groups[g].join('\n'); $('branch').innerHTML = '<option value="">Pilih cabang...</option>' + [1, 2, 3].flatMap(g => state.groups[g].map(b => '<option value="' + esc(b) + '">' + esc(b) + ' (Group ' + g + ')</option>')).join(''); hint() } function hint() { $('groupHint').textContent = $('branch').value ? 'Cabang ini termasuk ' + groupLabel(groupOf($('branch').value)) + '.' : 'Pilih cabang untuk melihat grup.' } function render() { let n = state.tickets.length; $('used').textContent = n; $('empty').textContent = 90 - n; $('tickets').textContent = n; $('active').textContent = new Set(state.tickets.map(t => t.col)).size; const filter = $('filter').value; let html = ''; for (let col = 1; col <= 30; col++) { let g = colGroup(col); if (filter !== 'all' && (filter === 'free' ? g !== null : String(g) !== filter)) continue; html += '<div class="bay"><div class="baytitle">Kolom ' + String(col).padStart(2, '0') + (g ? ' · G' + g : '') + '</div>'; for (let pos of ['A', 'B', 'C']) { let t = at(col, pos); html += '<div class="slot ' + (t ? 'g' + t.group : 'free') + '" title="' + esc(t ? t.plate + ' · ' + t.branch : 'Kosong') + '">' + pos + ' · ' + (t ? esc(t.plate) : 'Kosong') + '</div>' } html += '</div>' } $('parkingGrid').innerHTML = html || '<p class="muted">Tidak ada kolom untuk filter ini.</p>'; let q = norm($('search').value); let rows = state.tickets.filter(t => norm([t.plate, t.owner, t.branch, t.id, location(t)].join(' ')).includes(q)).slice().reverse(); $('ticketRows').innerHTML = rows.map(t => '<tr><td>' + esc(t.id) + '</td><td><strong>' + esc(t.plate) + '</strong><br>' + esc(t.owner) + '</td><td>' + esc(t.branch) + '<br>Group ' + t.group + '</td><td><strong>' + location(t) + '</strong></td><td><button data-print="' + esc(t.id) + '">Cetak</button> <button class="danger" data-out="' + esc(t.id) + '">Keluar</button></td></tr>').join('') || '<tr><td colspan="5">Belum ada tiket.</td></tr>' } function ticketHTML(t) { return '<div class="ticket"><h2>TIKET PARKIR</h2><div class="code">' + esc(t.id) + ' · ' + esc(new Date(t.time).toLocaleString('id-ID')) + '</div><hr><p style="text-align:center">LOKASI PARKIR</p><div class="big">' + location(t) + '</div><p style="text-align:center;font-weight:bold">' + groupLabel(t.group) + '</p><hr><p><b>Nomor polisi:</b> ' + esc(t.plate) + '</p><p><b>Nama:</b> ' + esc(t.owner) + '</p><p><b>Cabang:</b> ' + esc(t.branch) + '</p><p><b>Kolom:</b> ' + t.col + '</p><p><b>Posisi:</b> ' + ({ A: 'A (depan)', B: 'B (tengah)', C: 'C (belakang)' })[t.pos] + '</p><hr><p class="code">Ikuti petunjuk petugas menuju lokasi parkir.</p></div>' } function preview(t) { $('ticketView').classList.remove('hidden'); $('ticketView').innerHTML = ticketHTML(t) + '<div id="qrPreview"></div><div class="actions"><button type="button" id="printNow" class="primary">🖨 Cetak tiket</button></div>'; drawQR('qrPreview', t.id); $('printNow').addEventListener('click', () => printTicket(t)) } function printTicket(t) { $('printArea').innerHTML = ticketHTML(t) + '<div id="qrPrint"></div>'; drawQR('qrPrint', t.id); setTimeout(() => window.print(), 200) } function drawQR(target, id) { let el = $(target); if (!el) return; el.innerHTML = ''; if (typeof QRCode === 'undefined') { el.textContent = 'Kode tiket: ' + id; return } try { new QRCode(el, { text: id, width: 145, height: 145, correctLevel: QRCode.CorrectLevel.M }) } catch { el.textContent = id } } let camera = null, scanning = false; async function stopCamera() { if (camera && scanning) { try { await camera.stop() } catch { } scanning = false } if (camera) { try { camera.clear() } catch { } camera = null } } function lookupScan(raw) { let code = clean(raw).toUpperCase(); let t = state.tickets.find(x => x.id.toUpperCase() === code); let box = $('scanResult'); if (!t) { box.innerHTML = '<div class="notice error">Tiket tidak ditemukan atau sudah keluar: ' + esc(code) + '</div>'; return } let blocked = (t.pos === 'A' && state.tickets.some(x => x.col === t.col && x.id !== t.id)) || (t.pos === 'B' && !!at(t.col, 'C')); box.innerHTML = '<div class="scanbox"><strong>' + esc(t.id) + ' · ' + esc(t.plate) + '</strong><p>Nama: ' + esc(t.owner) + '<br>Cabang: ' + esc(t.branch) + ' · Group ' + t.group + '<br>Lokasi: <b>' + location(t) + '</b></p>' + (blocked ? '<div class="notice error">Belum dapat keluar: kendaraan di belakang harus keluar dahulu.</div>' : '<button class="primary" id="confirmScanOut" type="button">Konfirmasi keluar & kosongkan ' + location(t) + '</button>') + '</div>'; let btn = $('confirmScanOut'); if (btn) btn.addEventListener('click', () => { let current = state.tickets.find(x => x.id === t.id); if (!current) { lookupScan(t.id); return } if ((current.pos === 'A' && state.tickets.some(x => x.col === current.col && x.id !== current.id)) || (current.pos === 'B' && at(current.col, 'C'))) { lookupScan(t.id); return } if (!confirm('Konfirmasi kendaraan ' + current.plate + ' keluar dari ' + location(current) + '?')) return; state.tickets = state.tickets.filter(x => x.id !== current.id); if (!persist()) { state.tickets.push(current); return } box.innerHTML = '<div class="notice ok">Scan Out berhasil. Slot ' + location(current) + ' sekarang kosong.</div>'; $('scanCode').value = ''; $('ticketView').classList.add('hidden'); render() }) } $('scanForm').addEventListener('submit', e => { e.preventDefault(); lookupScan($('scanCode').value) }); $('startCamera').addEventListener('click', async () => { if (scanning) return; if (typeof Html5Qrcode === 'undefined') { $('scanResult').innerHTML = '<div class="notice error">Library kamera belum termuat. Pastikan internet tersedia.</div>'; return } try { camera = new Html5Qrcode('reader'); await camera.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 220, height: 220 } }, async text => { if (!scanning) return; await stopCamera(); $('scanCode').value = text; lookupScan(text) }, () => { }); scanning = true } catch (e) { $('scanResult').innerHTML = '<div class="notice error">Kamera gagal dibuka: ' + esc(e.message || String(e)) + '. Periksa izin kamera dan HTTPS.</div>'; await stopCamera() } }); $('stopCamera').addEventListener('click', stopCamera); window.addEventListener('pagehide', () => { stopCamera() }); $('form').addEventListener('submit', e => { e.preventDefault(); let plate = clean($('plate').value).toUpperCase().replace(/\s+/g, ' '), owner = clean($('owner').value), branch = $('branch').value, g = groupOf(branch); if (!plate || !owner || !g) return show('Lengkapi plat, nama, dan cabang yang terdaftar.', true); if (state.tickets.some(t => norm(t.plate.replace(/\s/g, '')) === norm(plate.replace(/\s/g, '')))) return show('Nomor polisi ini masih memiliki tiket aktif.', true); let slot = nextSlot(g); if (!slot) return show('Tidak ada slot yang tersedia untuk ' + groupLabel(g) + '.', true); let t = { id: 'PK-' + String(state.seq + 1).padStart(5, '0'), plate, owner, branch, group: g, ...slot, time: new Date().toISOString() }; state.tickets.push(t); state.seq++; if (!persist()) { state.tickets.pop(); state.seq--; return } show('Tiket berhasil dibuat. Lokasi: ' + location(t)); preview(t); $('form').reset(); hint(); render() }); $('branch').addEventListener('change', hint); $('saveGroups').addEventListener('click', () => { let groups = { 1: [], 2: [], 3: [] }, seen = new Set(); for (let g = 1; g <= 3; g++) { for (let b of $('branches' + g).value.split(/\r?\n/).map(clean).filter(Boolean)) { if (seen.has(norm(b))) { show('Cabang duplikat ditemukan: ' + b, true); return } seen.add(norm(b)); groups[g].push(b) } } for (let t of state.tickets) { if (!groups[t.group].some(b => norm(b) === norm(t.branch))) { show('Cabang ' + t.branch + ' masih digunakan tiket aktif Group ' + t.group + '. Selesaikan tiket dahulu.', true); return } } state.groups = groups; if (persist()) { fillBranches(); render(); show('Pengaturan cabang tersimpan.') } }); $('ticketRows').addEventListener('click', e => { let b = e.target.closest('button'); if (!b) return; let id = b.dataset.print || b.dataset.out, t = state.tickets.find(x => x.id === id); if (!t) return; if (b.dataset.print) { preview(t); printTicket(t); return } if (!confirm('Kendaraan ' + t.plate + ' sudah keluar? Tiket akan ditutup.')) return; let others = state.tickets.filter(x => x.col === t.col && x.id !== t.id); if (t.pos === 'A' && others.length) { show('Posisi depan A tidak dapat dikosongkan selama B/C masih terisi. Keluarkan kendaraan belakang dahulu.', true); return } if (t.pos === 'B' && at(t.col, 'C')) { show('Posisi B tidak dapat dikosongkan selama C masih terisi.', true); return } state.tickets = state.tickets.filter(x => x.id !== t.id); persist(); $('ticketView').classList.add('hidden'); show('Tiket ' + id + ' ditutup. Slot tersedia kembali.'); render() }); $('filter').addEventListener('change', render); $('search').addEventListener('input', render); $('reset').addEventListener('click', () => { if (!confirm('Hapus semua tiket aktif? Pengaturan cabang tetap tersimpan.')) return; state.tickets = []; persist(); $('ticketView').classList.add('hidden'); render(); show('Semua slot parkir dikosongkan.') }); $('export').addEventListener('click', () => { let blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'backup-parkircluster-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) }); $('importBtn').addEventListener('click', () => $('importFile').click()); $('importFile').addEventListener('change', async e => { let f = e.target.files[0]; if (!f) return; try { let s = JSON.parse(await f.text()); if (!valid(s)) throw Error('Struktur data tidak valid'); for (let t of s.tickets) { if (!s.groups[t.group].some(b => norm(b) === norm(t.branch))) throw Error('Cabang tiket tidak sesuai grup'); if (t.pos !== 'A' && !s.tickets.some(x => x.col === t.col && x.pos === 'A' && x.group === t.group)) throw Error('Posisi belakang tanpa posisi depan'); if (t.pos === 'C' && !s.tickets.some(x => x.col === t.col && x.pos === 'B' && x.group === t.group)) throw Error('Posisi C tanpa B') } if (!confirm('Ganti semua data lokal dengan file ini?')) return; state = s; persist(); fillBranches(); render(); show('Data berhasil diimpor.') } catch (err) { show('Impor gagal: ' + err.message, true) } finally { e.target.value = '' } }); fillBranches(); render(); })();
-    </script>
-</body>
+<header><h1>ParkingRPSunter</h1><p>Alokasi parkir per grup dan cetak tiket</p></header>
+<main>
+  <div class="warning"><strong>Mode satu browser.</strong> Data disimpan pada perangkat ini, belum tersinkron antar petugas. Ekspor cadangan sebelum perubahan besar.</div>
+  <nav class="tabs" aria-label="Sub menu aplikasi">
+    <button type="button" class="active" data-tab="masuk">Cetak Tiket Masuk</button>
+    <button type="button" data-tab="keluar">Scan Out Kendaraan</button>
+    <button type="button" data-tab="ambil">Cetak Tiket Pengambilan</button>
+    <button type="button" data-tab="grup">Group Konfigurasi</button>
+    <button type="button" data-tab="cadangan">Cadangan dan Pemulihan</button>
+  </nav>
+  <section class="stats">
+    <div class="stat"><strong id="used">0</strong><span>Terisi / 105</span></div>
+    <div class="stat"><strong id="empty">105</strong><span>Slot kosong</span></div>
+    <div class="stat"><strong id="active">0</strong><span>Blok aktif / 35</span></div>
+  </section>
+  <div class="layout">
+    <div>
+      <section class="card panel" id="panel-masuk"><h2>Cetak Tiket Masuk</h2>
+        <form id="inForm">
+          <label for="plate">Nomor Rangka</label><input id="plate" maxlength="25" required placeholder="17 Digit Nomor Rangka">
+          <label for="owner">Nama pengemudi</label><input id="owner" maxlength="80" required>
+          <label for="branch">Cabang</label><select id="branch" required></select>
+          <button class="primary" type="submit">Cetak Tiket</button>
+        </form><div id="inMessage" aria-live="polite"></div><div id="ticketView"></div>
+      </section>
+      <section class="card panel" id="panel-keluar" hidden><h2>Scan Out Kendaraan</h2>
+        <p class="muted">Gunakan QR kamera, scanner USB/Bluetooth, nomor tiket, atau Nomor Rangka.</p>
+        <div class="actions"><button id="startCamera" class="primary" type="button">Mulai kamera</button><button id="stopCamera" type="button">Stop kamera</button></div>
+        <div id="reader"></div>
+        <form id="outForm"><label for="outCode">Nomor tiket / Nomor Rangka</label><input id="outCode" placeholder="PK-00001 atau 17 Digit Nomor Rangka" required><button class="primary">Cari kendaraan keluar</button></form>
+        <div id="outResult" aria-live="polite"></div>
+      </section>
+      <section class="card panel" id="panel-ambil" hidden><h2>Cetak Tiket Pengambilan</h2>
+        <p class="muted">Tiket pengambilan dicetak dari kendaraan aktif yang akan diambil. Mencetak tidak mengosongkan slot.</p>
+        <form id="pickupForm"><label for="pickupCode">Nomor tiket / Nomor Rangka</label><input id="pickupCode" required placeholder="PK-00001 atau 17 Digit Nomor Rangka"><button class="primary">Cari kendaraan</button></form>
+        <div id="pickupResult" aria-live="polite"></div>
+      </section>
+      <section class="card panel" id="panel-grup" hidden><h2>Group Konfigurasi</h2><p class="muted">Satu cabang per baris, tidak boleh duplikat antargroup.</p>
+        <label for="branches1">Group 1</label><textarea id="branches1"></textarea>
+        <label for="branches2">Group 2</label><textarea id="branches2"></textarea>
+        <label for="branches3">Group 3</label><textarea id="branches3"></textarea>
+        <button id="saveGroups" class="primary" type="button">Simpan konfigurasi</button><div id="groupMessage" aria-live="polite"></div>
+      </section>
+      <section class="card panel" id="panel-cadangan" hidden><h2>Cadangan dan Pemulihan</h2>
+        <div class="actions"><button id="export" type="button">Ekspor JSON</button><button id="importBtn" type="button">Impor JSON</button></div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+        <p class="muted">Impor akan mengganti data browser. Cadangkan terlebih dahulu.</p>
+        <button id="reset" class="danger" type="button">Kosongkan semua slot</button><div id="backupMessage" aria-live="polite"></div>
+      </section>
+    </div>
+    <div>
+      <section class="card"><h2>Visual Lokasi Parkir: Blok I-01 sampai I-35</h2>
+        <p class="muted">Setiap blok memiliki Baris 1 (depan), 2 (tengah), 3 (belakang). Slot yang kosong mengikuti group kendaraan lain yang masih berada dalam blok.</p>
+        <div class="legend"><span style="--color:#dceaff">Group 1</span><span style="--color:#dff5e6">Group 2</span><span style="--color:#ffe8d8">Group 3</span><span style="--color:#edf1f5">Kosong</span></div>
+        <div id="grid" class="grid"></div>
+      </section>
+      <section class="card"><h2>Daftar Kendaraan Aktif</h2>
+        <input id="search" placeholder="Cari plat, nama, cabang atau lokasi" aria-label="Cari kendaraan">
+        <div class="tablewrap"><table><thead><tr><th>Tiket</th><th>Kendaraan</th><th>Group / Cabang</th><th>Lokasi</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="printArea"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const KEY = 'parkircluster_v1'; // Tetap sama agar data versi sebelumnya terbaca.
+  const TOTAL_BLOCKS = 35;
+  const POSITIONS = [1, 2, 3];
+  const $ = id => document.getElementById(id);
+  const clean = v => String(v ?? '').trim();
+  const norm = v => clean(v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+  const fresh = () => ({ groups: {1:[], 2:[], 3:[]}, tickets: [], seq: 0 });
+  let state;
+  try { state = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch { state = fresh(); }
+  if (!state.groups || !Array.isArray(state.tickets) || !Number.isSafeInteger(state.seq)) state = fresh();
 
+  // Migrasi slot lama A/B/C menjadi 1/2/3, mempertahankan nomor blok dan tiket.
+  let migrated = false;
+  for (const t of state.tickets) {
+    const map = {A:1, B:2, C:3};
+    if (map[t.pos]) { t.pos = map[t.pos]; migrated = true; }
+  }
+  if (migrated) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+    catch { alert('Gagal menyimpan ke browser. Periksa ruang penyimpanan.'); return false; }
+  }
+  function message(id, text, error = false) {
+    $(id).innerHTML = '<div class="notice ' + (error ? 'error' : 'ok') + '">' + esc(text) + '</div>';
+  }
+  function groupOf(branch) {
+    for (let g = 1; g <= 3; g++) if (state.groups[g].some(b => norm(b) === norm(branch))) return g;
+    return null;
+  }
+  function at(col, pos) { return state.tickets.find(t => t.col === col && Number(t.pos) === pos); }
+  function blockGroup(col) { return state.tickets.find(t => t.col === col)?.group ?? null; }
+  function location(t) { return 'Blok I-' + String(t.col).padStart(2, '0') + ' / Baris ' + t.pos; }
+  function shortLocation(t) { return 'I-' + String(t.col).padStart(2, '0') + '-' + t.pos; }
+  function allocate(group) {
+    for (let col = 1; col <= TOTAL_BLOCKS; col++) {
+      if (blockGroup(col) === group) for (const pos of POSITIONS) if (!at(col, pos)) return {col, pos};
+    }
+    for (let col = 1; col <= TOTAL_BLOCKS; col++) if (blockGroup(col) === null) return {col, pos:1};
+    return null;
+  }
+  function findTicket(raw) {
+    const key = norm(raw);
+    if (!key) return null;
+    return state.tickets.find(t => norm(t.id) === key || norm(t.plate) === key) || null;
+  }
+  function fillBranches() {
+    for (let g = 1; g <= 3; g++) $('branches' + g).value = state.groups[g].join('\n');
+    $('branch').innerHTML = '<option value="">Pilih cabang...</option>' + [1,2,3].flatMap(g => state.groups[g].map(b => '<option value="' + esc(b) + '">' + esc(b) + ' (Group ' + g + ')</option>')).join('');
+  }
+  function render() {
+    $('used').textContent = state.tickets.length;
+    $('empty').textContent = TOTAL_BLOCKS * 3 - state.tickets.length;
+    $('active').textContent = new Set(state.tickets.map(t => t.col)).size;
+    let html = '';
+    for (let col = 1; col <= TOTAL_BLOCKS; col++) {
+      const g = blockGroup(col);
+      html += '<div class="bay"><b>Blok I-' + String(col).padStart(2, '0') + (g ? ' · G' + g : '') + '</b>';
+      for (const pos of POSITIONS) {
+        const t = at(col, pos);
+        html += '<div class="slot ' + (t ? 'g' + t.group : 'free') + '" title="' + esc(t?.plate || 'Kosong') + '">Baris ' + pos + ': ' + esc(t?.plate || 'Kosong') + '</div>';
+      }
+      html += '</div>';
+    }
+    $('grid').innerHTML = html;
+    const q = norm($('search').value);
+    const tickets = state.tickets.filter(t => norm([t.id, t.plate, t.owner, t.branch, location(t)].join(' ')).includes(q)).slice().reverse();
+    $('rows').innerHTML = tickets.map(t => '<tr><td>' + esc(t.id) + '</td><td><b>' + esc(t.plate) + '</b><br>' + esc(t.owner) + '</td><td>Group ' + t.group + '<br>' + esc(t.branch) + '</td><td>' + shortLocation(t) + '</td><td><button data-action="pickup" data-id="' + esc(t.id) + '">Pengambilan</button><button data-action="print" data-id="' + esc(t.id) + '">Masuk</button><button class="danger" data-action="out" data-id="' + esc(t.id) + '">Keluar</button></td></tr>').join('') || '<tr><td colspan="5">Belum ada kendaraan aktif.</td></tr>';
+  }
+  function ticketHtml(t, type) {
+    const pickup = type === 'pickup';
+    return '<div class="ticket"><h2>' + (pickup ? 'TIKET PENGAMBILAN' : 'TIKET MASUK PARKIR') + '</h2>' +
+      '<p style="text-align:center">' + esc(t.id) + '</p><hr><div class="large">' + shortLocation(t) + '</div>' +
+      '<p style="text-align:center">' + location(t) + ' · Group ' + t.group + '</p><hr>' +
+      '<p><b>Nomor Rangka:</b> ' + esc(t.plate) + '</p><p><b>Nama:</b> ' + esc(t.owner) + '</p>' +
+      '<p><b>Cabang:</b> ' + esc(t.branch) + '</p><p><b>Masuk:</b> ' + esc(new Date(t.time).toLocaleString('id-ID')) + '</p>' +
+      (pickup ? '<p><b>Permintaan pengambilan:</b> ' + esc(new Date().toLocaleString('id-ID')) + '</p>' : '') +
+      '<div class="qr"></div><p style="text-align:center;font-size:12px">' + (pickup ? 'Serahkan ke petugas untuk pengambilan kendaraan.' : 'Simpan tiket untuk Scan Out.') + '</p></div>';
+  }
+  function drawQR(parent, id) {
+    const el = parent.querySelector('.qr');
+    if (typeof QRCode === 'undefined') { el.textContent = 'Kode: ' + id; return; }
+    try { new QRCode(el, {text:id, width:145, height:145, correctLevel:QRCode.CorrectLevel.M}); }
+    catch { el.textContent = id; }
+  }
+  function printTicket(t, type) {
+    $('printArea').innerHTML = ticketHtml(t, type);
+    drawQR($('printArea'), t.id);
+    setTimeout(() => window.print(), 250);
+  }
+  function preview(t) {
+    $('ticketView').innerHTML = ticketHtml(t, 'entry') + '<button class="primary" id="printEntry" type="button">Cetak tiket masuk</button>';
+    drawQR($('ticketView'), t.id);
+    $('printEntry').onclick = () => printTicket(t, 'entry');
+  }
+  function pickup(raw) {
+    const t = findTicket(raw);
+    if (!t) return message('pickupResult', 'Kendaraan tidak ditemukan atau sudah keluar.', true);
+    $('pickupResult').innerHTML = ticketHtml(t, 'pickup') + '<button id="printPickup" class="primary" type="button">Cetak Tiket Pengambilan</button>';
+    drawQR($('pickupResult'), t.id);
+    $('printPickup').onclick = () => printTicket(t, 'pickup');
+  }
+  function lookupOut(raw) {
+    const t = findTicket(raw);
+    if (!t) return message('outResult', 'Nomor tiket / polisi tidak ditemukan atau sudah keluar.', true);
+    $('outResult').innerHTML = '<div class="notice"><b>' + esc(t.plate) + '</b><p>' + esc(t.owner) + '<br>' + esc(t.branch) + ' · Group ' + t.group + '<br>' + location(t) + '</p><button id="confirmOut" class="primary" type="button">Konfirmasi keluar & kosongkan slot</button></div>';
+    $('confirmOut').onclick = () => {
+      const current = state.tickets.find(x => x.id === t.id);
+      if (!current) return message('outResult', 'Tiket sudah tidak aktif.', true);
+      if (!confirm('Konfirmasi kendaraan ' + current.plate + ' keluar dari ' + location(current) + '?')) return;
+      const before = state.tickets;
+      state.tickets = before.filter(x => x.id !== current.id);
+      if (!save()) { state.tickets = before; return; }
+      $('outCode').value = '';
+      $('ticketView').innerHTML = '';
+      message('outResult', 'Scan Out berhasil. ' + location(current) + ' kosong.');
+      render();
+    };
+  }
+  $('inForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const plate = clean($('plate').value).toUpperCase().replace(/\s+/g, ' ');
+    const owner = clean($('owner').value);
+    const branch = $('branch').value;
+    const group = groupOf(branch);
+    if (!plate || !owner || !group) return message('inMessage', 'Lengkapi data dan pilih cabang terdaftar.', true);
+    if (state.tickets.some(t => norm(t.plate) === norm(plate))) return message('inMessage', 'Nomor Rangka masih memiliki tiket aktif.', true);
+    const slot = allocate(group);
+    if (!slot) return message('inMessage', 'Tidak ada slot tersedia untuk Group ' + group, true);
+    const t = {id:'PK-' + String(state.seq + 1).padStart(5, '0'), plate, owner, branch, group, ...slot, time:new Date().toISOString()};
+    state.tickets.push(t); state.seq++;
+    if (!save()) { state.tickets.pop(); state.seq--; return; }
+    message('inMessage', 'Berhasil: ' + location(t));
+    preview(t); $('inForm').reset(); render();
+  });
+  $('outForm').addEventListener('submit', e => { e.preventDefault(); lookupOut($('outCode').value); });
+  $('pickupForm').addEventListener('submit', e => { e.preventDefault(); pickup($('pickupCode').value); });
+  $('rows').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-action]'); if (!btn) return;
+    const t = state.tickets.find(x => x.id === btn.dataset.id); if (!t) return;
+    if (btn.dataset.action === 'print') return printTicket(t, 'entry');
+    if (btn.dataset.action === 'pickup') { switchTab('ambil'); $('pickupCode').value = t.plate; return pickup(t.id); }
+    switchTab('keluar'); $('outCode').value = t.plate; lookupOut(t.id);
+  });
+  $('search').addEventListener('input', render);
+  $('saveGroups').addEventListener('click', () => {
+    const groups = {1:[], 2:[], 3:[]}; const seen = new Set();
+    for (let g = 1; g <= 3; g++) for (const b of $('branches' + g).value.split(/\r?\n/).map(clean).filter(Boolean)) {
+      if (seen.has(norm(b))) return message('groupMessage', 'Cabang duplikat: ' + b, true);
+      seen.add(norm(b)); groups[g].push(b);
+    }
+    for (const t of state.tickets) if (!groups[t.group].some(b => norm(b) === norm(t.branch))) return message('groupMessage', 'Cabang ' + t.branch + ' masih dipakai tiket aktif Group ' + t.group, true);
+    const previous = state.groups; state.groups = groups;
+    if (!save()) { state.groups = previous; return; }
+    fillBranches(); message('groupMessage', 'Group konfigurasi tersimpan.');
+  });
+  $('reset').addEventListener('click', () => {
+    if (!confirm('Kosongkan seluruh tiket aktif?')) return;
+    const previous = state.tickets; state.tickets = [];
+    if (!save()) { state.tickets = previous; return; }
+    $('ticketView').innerHTML = ''; render(); message('backupMessage', 'Semua slot dikosongkan.');
+  });
+  $('export').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+    const a = document.createElement('a'); a.href = url; a.download = 'backup-ParkingRPSunter-' + new Date().toISOString().slice(0,10) + '.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data.groups || ![1,2,3].every(g => Array.isArray(data.groups[g])) || !Array.isArray(data.tickets) || data.tickets.length > 105 || !Number.isSafeInteger(data.seq) || data.seq < 0) throw Error('Struktur data tidak valid');
+      const occupied = new Set();
+      for (const t of data.tickets) {
+        if ({A:1,B:2,C:3}[t.pos]) t.pos = {A:1,B:2,C:3}[t.pos];
+        if (!Number.isInteger(t.col) || t.col < 1 || t.col > 35 || !POSITIONS.includes(t.pos) || ![1,2,3].includes(t.group) || typeof t.id !== 'string' || typeof t.plate !== 'string' || typeof t.owner !== 'string' || typeof t.branch !== 'string' || !data.groups[t.group].some(b => norm(b) === norm(t.branch))) throw Error('Data tiket tidak valid');
+        const key = t.col + '-' + t.pos; if (occupied.has(key)) throw Error('Slot ganda'); occupied.add(key);
+        if (data.tickets.some(x => x.col === t.col && x.group !== t.group)) throw Error('Grup campur dalam satu blok');
+      }
+      if (!confirm('Ganti semua data lokal dengan cadangan ini?')) return;
+      const previous = state; state = data;
+      if (!save()) { state = previous; return; }
+      fillBranches(); render(); message('backupMessage', 'Impor berhasil.');
+    } catch (err) { message('backupMessage', 'Impor gagal: ' + err.message, true); }
+    finally { e.target.value = ''; }
+  });
+  let camera = null, scanning = false;
+  async function stopCamera() {
+    if (camera) {
+      if (scanning) { try { await camera.stop(); } catch {} scanning = false; }
+      try { camera.clear(); } catch {} camera = null;
+    }
+  }
+  $('startCamera').addEventListener('click', async () => {
+    if (scanning) return;
+    if (typeof Html5Qrcode === 'undefined') return message('outResult', 'Library scanner tidak termuat. Periksa internet.', true);
+    try {
+      camera = new Html5Qrcode('reader');
+      await camera.start({facingMode:'environment'}, {fps:10, qrbox:220}, async text => {
+        if (!scanning) return;
+        await stopCamera(); $('outCode').value = text; lookupOut(text);
+      }, () => {});
+      scanning = true;
+    } catch (err) { message('outResult', 'Kamera gagal: ' + (err.message || String(err)), true); await stopCamera(); }
+  });
+  $('stopCamera').addEventListener('click', stopCamera);
+  window.addEventListener('pagehide', stopCamera);
+  function switchTab(tab) {
+    document.querySelectorAll('.tabs button').forEach(b => { b.classList.toggle('active', b.dataset.tab === tab); b.setAttribute('aria-pressed', String(b.dataset.tab === tab)); });
+    document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + tab; });
+    if (tab !== 'keluar') stopCamera();
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  fillBranches(); render(); switchTab('masuk');
+})();
+</script>
+</body>
 </html>
