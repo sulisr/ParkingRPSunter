@@ -140,7 +140,70 @@ $('uploadMaster').addEventListener('click',async()=>{
 });
 
 function render(){if(!role)return;$('used').textContent=state.tickets.length;$('empty').textContent=105-state.tickets.length;$('active').textContent=new Set(state.tickets.map(t=>t.col)).size;let h='';for(let col=1;col<=35;col++){const g=blockGroup(col);h+='<div class="bay"><b>Blok I-'+String(col).padStart(2,'0')+(g?' · G'+g:'')+'</b>';for(const pos of [1,2,3]){const t=at(col,pos);h+='<div class="slot '+(t?'g'+t.group:'free')+'">Baris '+pos+': '+esc(t?.plate||'Kosong')+'</div>'}h+='</div>'}$('grid').innerHTML=h;const q=norm($('search').value);$('rows').innerHTML=state.tickets.filter(t=>norm([t.id,t.plate,t.owner,t.branch,fullLoc(t)].join(' ')).includes(q)).slice().reverse().map(t=>'<tr><td>'+esc(t.id)+'</td><td>'+esc(t.plate)+'<br>'+esc(t.owner)+'</td><td>G'+t.group+' · '+esc(t.branch)+'</td><td>'+loc(t)+'</td><td><button data-act="pickup" data-id="'+esc(t.id)+'">Ambil</button><button data-act="print" data-id="'+esc(t.id)+'">Cetak</button><button class="danger" data-act="out" data-id="'+esc(t.id)+'">Keluar</button></td></tr>').join('')||'<tr><td colspan="5">Belum ada kendaraan aktif.</td></tr>'}
-function ticketHtml(t,pickup){return '<div class="ticket"><h2>'+(pickup?'TIKET PENGAMBILAN':'TIKET MASUK PARKIR')+'</h2><p style="text-align:center">'+esc(t.id)+'</p><div class="big">'+loc(t)+'</div><p style="text-align:center">'+fullLoc(t)+' · Group '+t.group+'</p><hr><p><b>Nomor Rangka:</b> '+esc(t.plate)+'</p><p><b>Nama:</b> '+esc(t.owner)+'</p><p><b>Cabang:</b> '+esc(t.branch)+'</p><p><b>Masuk:</b> '+esc(new Date(t.time).toLocaleString('id-ID'))+'</p>'+(pickup?'<p><b>Permintaan:</b> '+esc(new Date().toLocaleString('id-ID'))+'</p>':'')+'<div class="qr"></div><p style="text-align:center">'+(pickup?'Serahkan ke petugas untuk pengambilan.':'Simpan untuk Scan Out.')+'</p></div>'}
+function ticketHtml(t, pickup) {
+
+    return '<div class="ticket">' +
+
+        '<h2>' +
+        (pickup ? 'TIKET PENGAMBILAN' : 'TIKET MASUK PARKIR') +
+        '</h2>' +
+
+        '<p style="text-align:center">' +
+        esc(t.id) +
+        '</p>' +
+
+        '<div class="big">' +
+        loc(t) +
+        '</div>' +
+
+        '<p style="text-align:center">' +
+        fullLoc(t) + ' · Group ' + t.group +
+        '</p>' +
+
+        '<hr>' +
+
+        '<p><b>Nomor Rangka:</b> ' +
+        esc(t.plate) +
+        '</p>' +
+
+        '<p><b>Model:</b> ' +
+        esc(t.model || findMaster(t.plate)?.model || '-') +
+        '</p>' +
+
+        '<p><b>Warna:</b> ' +
+        esc(t.color || findMaster(t.plate)?.color || '-') +
+        '</p>' +
+
+        '<p><b>Nama:</b> ' +
+        esc(t.owner) +
+        '</p>' +
+
+        '<p><b>Cabang:</b> ' +
+        esc(t.branch) +
+        '</p>' +
+
+        '<p><b>Masuk:</b> ' +
+        esc(new Date(t.time).toLocaleString('id-ID')) +
+        '</p>' +
+
+        (pickup
+            ? '<p><b>Permintaan:</b> ' +
+              esc(new Date().toLocaleString('id-ID')) +
+              '</p>'
+            : ''
+        ) +
+
+        '<div class="qr"></div>' +
+
+        '<p style="text-align:center">' +
+        (pickup
+            ? 'Serahkan ke petugas untuk pengambilan.'
+            : 'Simpan untuk Scan Out.'
+        ) +
+        '</p>' +
+
+        '</div>';
+}
 function drawQR(parent,id){const el=parent.querySelector('.qr');if(typeof QRCode==='undefined'){el.textContent=id;return}try{new QRCode(el,{text:id,width:145,height:145})}catch{el.textContent=id}}
 function printTicket(t,pickup){$('printArea').innerHTML=ticketHtml(t,pickup);drawQR($('printArea'),t.id);setTimeout(()=>window.print(),250)}
 function entryPreview(t){$('ticketView').innerHTML=ticketHtml(t,false)+'<button class="primary" id="printEntry">Cetak Tiket Masuk</button>';drawQR($('ticketView'),t.id);$('printEntry').onclick=()=>printTicket(t,false)}
@@ -154,7 +217,7 @@ $('logout').addEventListener('click',()=>setRole(null));
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 $('accountForm').addEventListener('submit',e=>{e.preventDefault();if(role!=='user4')return;const name=clean($('accountName').value),password=$('accountPassword').value,level=$('accountLevel').value;if(!/^[A-Za-z0-9._-]{3,40}$/.test(name)||password.length<8||!access[level])return msg('accountMessage','Username atau password tidak valid.',true);const existing=accounts.find(a=>a.name.toLowerCase()===name.toLowerCase());if(existing){if(existing.name===currentUser&&level!=='user4')return msg('accountMessage','Akun yang sedang dipakai tidak boleh menurunkan akses sendiri.',true);if(existing.level==='user4'&&level!=='user4'&&accounts.filter(a=>a.level==='user4').length===1)return msg('accountMessage','Harus ada minimal satu User 4.',true);existing.password=password;existing.level=level}else accounts.push({name,password,level});if(saveAccounts()){renderAccounts();$('accountForm').reset();msg('accountMessage','Akun berhasil disimpan.')}});
 $('accountRows').addEventListener('click',e=>{if(role!=='user4')return;const b=e.target.closest('button');if(!b)return;const name=b.dataset.edit||b.dataset.delete,a=accounts.find(x=>x.name===name);if(!a)return;if(b.dataset.edit){$('accountName').value=a.name;$('accountLevel').value=a.level;$('accountPassword').value='';$('accountPassword').focus();msg('accountMessage','Masukkan password baru untuk memperbarui akun '+a.name+'.');return}if(a.name===currentUser)return msg('accountMessage','Tidak bisa menghapus akun yang sedang login.',true);if(a.level==='user4'&&accounts.filter(x=>x.level==='user4').length===1)return msg('accountMessage','Harus ada minimal satu User 4.',true);if(!confirm('Hapus akun '+a.name+'?'))return;accounts=accounts.filter(x=>x!==a);if(saveAccounts())renderAccounts()});
-$('inForm').addEventListener('submit',e=>{e.preventDefault();if(!role)return;const plate=clean($('plate').value).toUpperCase(),owner=clean($('owner').value),record=findMaster(plate),branch=record?.branch||'',g=groupOf(branch);if(!/^[A-Z0-9]{17}$/.test(plate))return msg('inMsg','Nomor Rangka harus tepat 17 karakter huruf/angka tanpa spasi.',true);if(!record)return msg('inMsg','Nomor Rangka tidak ada di database Excel terakhir.',true);if(!g)return msg('inMsg','Cabang '+branch+' belum didaftarkan di Group Konfigurasi.',true);if(!plate||!owner||!g)return msg('inMsg','Lengkapi data dan cabang.',true);if(state.tickets.some(t=>norm(t.plate)===norm(plate)))return msg('inMsg','Nomor Rangka masih memiliki tiket aktif.',true);const slot=allocate(g);if(!slot)return msg('inMsg','Slot penuh untuk Group '+g,true);const t={id:'PK-'+String(state.seq+1).padStart(5,'0'),plate,owner,branch,group:g,...slot,time:new Date().toISOString()};state.tickets.push(t);state.seq++;if(!save()){state.tickets.pop();state.seq--;return}msg('inMsg','Tiket dibuat: '+fullLoc(t));entryPreview(t);$('inForm').reset();showBranch();render()});
+$('inForm').addEventListener('submit',e=>{e.preventDefault();if(!role)return;const plate=clean($('plate').value).toUpperCase(),owner=clean($('owner').value),record=findMaster(plate),branch=record?.branch||'',g=groupOf(branch);if(!/^[A-Z0-9]{17}$/.test(plate))return msg('inMsg','Nomor Rangka harus tepat 17 karakter huruf/angka tanpa spasi.',true);if(!record)return msg('inMsg','Nomor Rangka tidak ada di database Excel terakhir.',true);if(!g)return msg('inMsg','Cabang '+branch+' belum didaftarkan di Group Konfigurasi.',true);if(!plate||!owner||!g)return msg('inMsg','Lengkapi data dan cabang.',true);if(state.tickets.some(t=>norm(t.plate)===norm(plate)))return msg('inMsg','Nomor Rangka masih memiliki tiket aktif.',true);const slot=allocate(g);if(!slot)return msg('inMsg','Slot penuh untuk Group '+g,true);const t = {     id: 'PK-' + String(state.seq + 1).padStart(5, '0'),     plate,     owner,     branch,     model: record?.model || '',     color: record?.color || '',     group: g,     ...slot,     time: new Date().toISOString() };state.tickets.push(t);state.seq++;if(!save()){state.tickets.pop();state.seq--;return}msg('inMsg','Tiket dibuat: '+fullLoc(t));entryPreview(t);$('inForm').reset();showBranch();render()});
 $('outForm').addEventListener('submit',e=>{e.preventDefault();lookupOut($('outCode').value)});
 $('pickupForm').addEventListener('submit',e=>{e.preventDefault();pickupTicket($('pickupCode').value)});
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const t=state.tickets.find(x=>x.id===b.dataset.id);if(!t)return;if(b.dataset.act==='print')return printTicket(t,false);if(b.dataset.act==='pickup'){switchTab('ambil');$('pickupCode').value=t.plate;pickupTicket(t.id)}else{switchTab('keluar');$('outCode').value=t.plate;lookupOut(t.id)}});
