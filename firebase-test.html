@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Firebase Connection Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h2 {
+            color: #153b63;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #1768b5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 12px;
+            background: #eef4fa;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Firebase Connection Test</h2>
+
+        <p>ParkingRPSunter</p>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Administrator"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password Firebase"
+                required
+            >
+
+            <button type="submit">
+                Test Login Firebase
+            </button>
+
+        </form>
+
+        <div id="result">
+            Menunggu pengujian...
+        </div>
+
+    </div>
+
+    <script type="module">
+
+        import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut
+        }
+        from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+        import {
+            getFirestore,
+            doc,
+            getDoc
+        }
+        from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+
+        // KONFIGURASI FIREBASE
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBCkV3vhx5sHjnJ6sNPb2ca41Po3N9cQ_o",
+            authDomain: "parkingrpsunter.firebaseapp.com",
+            projectId: "parkingrpsunter",
+            storageBucket: "parkingrpsunter.firebasestorage.app",
+            messagingSenderId: "829932210565",
+            appId: "1:829932210565:web:7754e1089474c7d1a39cec"
+        };
+
+
+        // INITIALIZE FIREBASE
+
+        const app = initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+
+        const db = getFirestore(app);
+
+
+        // TEST LOGIN
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", async function (e) {
+
+                e.preventDefault();
+
+                const email =
+                    document.getElementById("email").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                const result =
+                    document.getElementById("result");
+
+                result.textContent = "Menghubungkan Firebase...";
+
+                try {
+
+                    // LOGIN FIREBASE
+
+                    const credential =
+                        await signInWithEmailAndPassword(
+                            auth,
+                            email,
+                            password
+                        );
+
+                    const user = credential.user;
+
+                    result.textContent =
+                        "LOGIN BERHASIL\n\n" +
+                        "UID: " + user.uid +
+                        "\n\nMembaca data Firestore...";
+
+
+                    // AMBIL DATA USER
+
+                    const userRef = doc(
+                        db,
+                        "users",
+                        user.uid
+                    );
+
+                    const userSnap = await getDoc(userRef);
+
+
+                    if (userSnap.exists()) {
+
+                        const data = userSnap.data();
+
+                        result.textContent =
+                            "FIREBASE BERHASIL TERHUBUNG\n\n" +
+                            "UID: " + user.uid +
+                            "\nUsername: " + data.username +
+                            "\nRole: " + data.role +
+                            "\nActive: " + data.active;
+
+                    } else {
+
+                        result.textContent =
+                            "Login berhasil.\n\n" +
+                            "Tetapi data pengguna tidak ditemukan " +
+                            "di collection users.";
+
+                    }
+
+                } catch (error) {
+
+                    result.textContent =
+                        "ERROR FIREBASE\n\n" +
+                        "Kode: " + error.code +
+                        "\nPesan: " + error.message;
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>
